@@ -1,6 +1,10 @@
 import type { CategoryFile } from '../schema'
 
-/** niche · 商业教练（领导力测评已拆到 leadership-coaching） */
+/**
+ * niche · 商业教练（领导力测评已拆到 leadership-coaching）
+ * 2026-11-24 收录：ai-offer-review（4ptsnhwt）、ai-search-visibility-review（46vugnry）。
+ * 引用：Ahrefs「AI Overviews Reduce Clicks by 58%」https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
+ */
 export const businessCoaching: CategoryFile = {
   category: {
     slug: 'business-coaching',
@@ -14,7 +18,7 @@ export const businessCoaching: CategoryFile = {
     intro: [
       'Business coaching helps founders and small-business owners work on the business, not just in it — diagnosing what is actually holding growth back and deciding where to focus limited time and money. Rather than generic advice, it starts from an honest read of your current fundamentals: your offer, your market, your systems, and your finances.',
       'These free business-coaching quizzes are a quick way to get that diagnosis. Each turns a fuzzy worry — "are we ready to grow?", "why does everything depend on me?", "who exactly is my client?" — into something specific, from your growth readiness and founder archetype to your selling style and ideal-client clarity.',
-      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche or client discovery assessments. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
+      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
     ],
     faq: [
       {
@@ -289,6 +293,112 @@ export const businessCoaching: CategoryFile = {
           {
             q: 'How long does the quiz take, and is it free?',
             a: 'About five minutes for the 10 questions, and it is free with a score and per-question explanations — no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: '4ptsnhwt',
+      slug: 'ai-offer-review',
+      order: 17,
+      alsoIn: ['entrepreneur-coaching', 'sales-coaching'],
+      seo: {
+        title: 'Free Offer Review — AI Feedback on Your Coaching Offer',
+        description:
+          'How irresistible is your offer? Get a free AI offer review: a 1–10 strength score, a skeptical buyer’s read, an offer stack rebuild and objection answers.',
+        overview:
+          'Most offers do not struggle because of traffic — they struggle because buyers cannot instantly see who it is for, what they will get and why it is worth the price. Answer 17 questions about your coaching program, consulting package or course, optionally upload your sales page, and get a personalized AI Offer Review: an Offer Strength score out of 10, a first-person read of what a skeptical buyer thinks while reading your offer, a value-equation breakdown, an offer stack rebuild with a risk-reversal idea, a head-to-head comparison with the alternative your buyers really consider, and a rewritten headline you can test this week.',
+        whoFor:
+          'Coaches, consultants, course and membership creators, freelancers and agency owners who are getting interest but not enough buyers, preparing a launch, planning a price rise, or turning one-to-one work into a group or digital offer.',
+        whatYouLearn: [
+          'Your Offer Strength score (1–10) and how it compares with your own clarity rating',
+          'The three moments a skeptical buyer is most likely to lose interest',
+          'How your dream outcome, likelihood of success, time to result and effort read to a buyer',
+          'Which offer components to keep, add or cut, plus a stronger guarantee idea',
+          'How to position against AI tools, free content or a cheaper competitor',
+        ],
+        sampleQuestions: [
+          'Who exactly is your offer for? Describe your ideal client in a sentence or two.',
+          'What painful problem does that client have before they work with you?',
+          'What specific result do clients get by the end, and over what timeframe?',
+          'How confident are you that a stranger would understand your offer in ten seconds?',
+          'What is the main alternative your buyers consider instead of you?',
+        ],
+        howItWorks:
+          'Three short parts — who the offer is for, the offer itself, and your proof and positioning — take about five minutes. The AI reads your answers (and your sales page, if you upload one) as a skeptical buyer would, then scores the offer using the classic value equation of dream outcome, likelihood of success, time to result and effort. Because more buyers now ask “why not just use ChatGPT or a free YouTube course?”, the report includes a section on how your offer compares with that alternative. It never invents testimonials or revenue promises. It is free, needs no signup to start, and can be downloaded as a PDF.',
+        faq: [
+          {
+            q: 'What makes a coaching offer irresistible?',
+            a: 'An irresistible offer names a specific person, a painful problem and a concrete result with a timeframe, then makes that result feel likely, fast and low-effort — backed by proof and a fair guarantee. Most offers are vague on at least one of these, which is exactly what the review pinpoints.',
+          },
+          {
+            q: 'How do I know if my offer is the problem, not my marketing?',
+            a: 'A useful signal is lots of interest but few buyers: people click, book calls or ask questions, then do not buy. That usually means the offer — its clarity, perceived value or proof — is not landing. If almost nobody sees it at all, marketing is the bigger issue.',
+          },
+          {
+            q: 'How do I compete with free AI tools and free content?',
+            a: 'Free information is abundant; what people pay for is a specific result, accountability, personalization and proof that it works for someone like them. The review compares your offer with the alternative your buyers name and suggests positioning lines that make that difference obvious.',
+          },
+          {
+            q: 'Should I raise my prices?',
+            a: 'Raising prices usually works best once your outcome, proof and risk-reversal are strong enough that the value clearly exceeds the price. If you are selling steadily and want to raise prices, the review flags which parts of the offer to strengthen first.',
+          },
+          {
+            q: 'Is the AI offer review free?',
+            a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: '46vugnry',
+      slug: 'ai-search-visibility-review',
+      order: 18,
+      alsoIn: ['content-creator-coaching'],
+      seo: {
+        title: 'AI Search Visibility Check — Will ChatGPT Recommend You?',
+        description:
+          'Will ChatGPT, Gemini or Google AI Overviews recommend your business? Get a free AI visibility score, a six-part scorecard and a prioritized fix list.',
+        overview:
+          'More buyers now ask ChatGPT, Gemini, Perplexity or Google’s AI Overviews who to hire before they ever click a website. This free AI Search Visibility Review asks 17 questions about your business, the exact question your ideal client types, your website and where else you show up online, and returns an AI Visibility Score from 1 to 10, a six-part scorecard (entity clarity, answer-ready content, proof, off-site mentions, consistency and measurement), an answer-first FAQ you can publish this week, and a prioritized action plan sized to the hours you actually have.',
+        whoFor:
+          'Coaches, consultants, course creators, agencies and local service businesses that rely on being found online — especially if search traffic has dipped, competitors show up in AI answers and you do not, or you have never checked what AI assistants say about your niche.',
+        whatYouLearn: [
+          'Your AI Visibility Score (1–10) and the answers that drive it most',
+          'A six-part scorecard showing where you are strong, need work or are missing',
+          'What the zero-click shift means for your main client source',
+          'A ready-to-publish, answer-first FAQ for the question your clients actually ask',
+          'Three to five prioritized fixes, including a rewritten homepage positioning line',
+        ],
+        sampleQuestions: [
+          'What do you sell, and who is it for?',
+          'Type the exact question an ideal client might ask ChatGPT or Google right before hiring someone like you.',
+          'Have you ever asked an AI assistant to recommend someone in your niche — and did you show up?',
+          'Which of these does your website already have: an FAQ, detailed service pages, case studies, original research?',
+          'How consistent are your business name, description and main offer across your website and profiles?',
+        ],
+        howItWorks:
+          'Three short parts — your business and buyers, your digital footprint, and your results and goals — take about six minutes; you can optionally upload a screenshot of your homepage or an AI answer. The AI then reviews your answers the way a generative engine optimization (GEO) consultant would. The stakes are real: Ahrefs research comparing hundreds of thousands of keywords found that the top-ranking page gets roughly 58% fewer clicks when Google shows an AI Overview, so being cited inside the answer increasingly matters as much as ranking below it. The review never promises guaranteed placement or recommends buying links or reviews. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'What is AI search visibility (GEO)?',
+            a: 'AI search visibility — often called generative engine optimization (GEO) or answer engine optimization (AEO) — is how likely AI assistants such as ChatGPT, Gemini, Perplexity and Google’s AI Overviews are to mention or recommend your business when someone asks a relevant question.',
+          },
+          {
+            q: 'How do I get my business recommended by ChatGPT?',
+            a: 'There is no switch to flip, but the same signals come up again and again: a website that states plainly who you help, what you do and where; answer-first content for real client questions; consistent descriptions across profiles; and independent mentions such as reviews, directories, podcasts and press. The review scores each of these for your business.',
+          },
+          {
+            q: 'Do AI Overviews reduce website traffic?',
+            a: 'Studies point that way. Ahrefs found click-through rates for the top-ranking result fall by roughly 58% when an AI Overview is shown, and other industry studies report similar drops. Businesses that rely on informational search traffic are the most exposed; referral-led businesses less so.',
+          },
+          {
+            q: 'Is GEO different from SEO?',
+            a: 'They overlap heavily — clear pages, useful content and a trustworthy reputation help both. GEO puts extra weight on being easy for a machine to summarize and on what the rest of the web says about you, because AI answers are assembled from many sources rather than a single ranked page.',
+          },
+          {
+            q: 'Is the AI search visibility review free?',
+            a: 'Yes. It is free, takes about six minutes, and there is no signup required to start.',
           },
         ],
       },

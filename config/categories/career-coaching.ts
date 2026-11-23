@@ -1,6 +1,11 @@
 import type { CategoryFile } from '../schema'
 
-/** niche · 职业教练 */
+/**
+ * niche · 职业教练
+ * 2026-11-24 收录 ai-work-style-quiz（xtgcnq3u，outcome 10 题 5 型）。
+ * 引用：Gallup AI 职场使用指标（2026 年 2 月 13% 每日使用；约半数至少偶尔使用）
+ *   https://www.gallup.com/699797/indicator-artificial-intelligence.aspx
+ */
 export const careerCoaching: CategoryFile = {
   category: {
     slug: 'career-coaching',
@@ -463,6 +468,59 @@ export const careerCoaching: CategoryFile = {
           {
             q: 'Is it free, and how long does it take?',
             a: 'Yes, it is free and needs no signup to start. It takes about five minutes — the more specific you are about your real tasks, the sharper the plan.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'xtgcnq3u',
+      slug: 'ai-work-style-quiz',
+      order: 11,
+      alsoIn: ['corporate-coaching'],
+      seo: {
+        title: 'AI Work Style Quiz — How Do You Really Work With AI?',
+        description:
+          'Take the free AI work style quiz: 10 real-workday scenarios reveal which of 5 AI work styles you are, plus your strengths, blind spots and next steps.',
+        overview:
+          'Everyone is being told to use AI at work, but people use it in very different ways. This free 10-question quiz puts you in everyday scenarios — a new tool launches, a report is due tomorrow, AI gives you a confidently wrong answer — and identifies which of five AI work styles fits you best: The Careful Skeptic, The Curious Explorer, The Efficient Delegator, The Creative Collaborator or The Systems Architect. Your result explains the strengths your style brings, the blind spots that quietly cost you time or quality, three concrete next steps and one practice to try this week.',
+        whoFor:
+          'Employees and managers figuring out how AI fits into their own work, people who feel either behind or overwhelmed by new tools, and career coaches, leadership coaches and L&D teams who want a quick, non-judgmental way to open a conversation about AI skills with a client or team.',
+        whatYouLearn: [
+          'Which of the five AI work styles describes you best',
+          'The strengths your style brings to an AI-powered workplace',
+          'The blind spots that may be costing you time, quality or credibility',
+          'Three practical next steps matched to how you already work',
+          'One simple practice — such as a source-first prompt or a three-critics review — to try this week',
+        ],
+        sampleQuestions: [
+          'A new AI tool launches and everyone at work is talking about it — what do you do first?',
+          'Your manager needs a first draft of a report by tomorrow morning. What is your first move?',
+          'AI gives you a confidently wrong answer. What happens next?',
+          'Which work task would you most happily hand over to AI?',
+          'What worries you most about AI at work?',
+        ],
+        howItWorks:
+          'Answer 10 scenario-based questions in about three minutes; there are no right answers, so pick what you would really do. Each choice counts toward one of the five styles, and the style with the most votes becomes your result. The gap the quiz explores is real: Gallup’s 2026 workforce surveys found that roughly half of U.S. employees now use AI at work at least occasionally, yet only about one in seven use it daily — and the difference is often habit and working style rather than the tool. It pairs well with the AI Readiness quiz and the AI Career Plan on this site. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'What are the five AI work styles?',
+            a: 'The Careful Skeptic checks everything and protects quality; the Curious Explorer tries new tools first; the Efficient Delegator hands routine work to AI to save time; the Creative Collaborator uses AI as a thinking partner; and the Systems Architect turns what works into repeatable prompts, templates and automations.',
+          },
+          {
+            q: 'Is one AI work style better than the others?',
+            a: 'No. Each style has real strengths and predictable blind spots — the Skeptic may under-use AI on low-risk tasks, while the Delegator may let generic output slip through. The goal is to keep your strengths and borrow one or two habits from other styles.',
+          },
+          {
+            q: 'How many people actually use AI at work?',
+            a: 'Gallup’s 2026 surveys of U.S. employees found that about half use AI in their role at least a few times a year, roughly three in ten use it a few times a week or more, and around one in seven use it every day, with technology, finance and professional services leading adoption.',
+          },
+          {
+            q: 'Can managers or coaches use this quiz with a team?',
+            a: 'Yes. Because it describes working styles rather than skill levels, it is a low-pressure way to start a team conversation about how AI is being used, where guardrails are needed and who could share practices with whom.',
+          },
+          {
+            q: 'Is the AI work style quiz free?',
+            a: 'Yes. It is free, takes about three minutes, and there is no signup required to start.',
           },
         ],
       },
