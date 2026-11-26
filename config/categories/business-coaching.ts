@@ -4,6 +4,8 @@ import type { CategoryFile } from '../schema'
  * niche · 商业教练（领导力测评已拆到 leadership-coaching）
  * 2026-11-24 收录：ai-offer-review（4ptsnhwt）、ai-search-visibility-review（46vugnry）。
  * 引用：Ahrefs「AI Overviews Reduce Clicks by 58%」https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
+ * 2026-11-26 收录：lead-magnet-scorecard（qfkt3kwm）、ai-signature-program-blueprint（zxndt49a）。
+ *   引用：ICF 2025 Global Coaching Study（表单内引述 122,974 名教练、US$5.34B）。
  */
 export const businessCoaching: CategoryFile = {
   category: {
@@ -398,6 +400,112 @@ export const businessCoaching: CategoryFile = {
           },
           {
             q: 'Is the AI search visibility review free?',
+            a: 'Yes. It is free, takes about six minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'qfkt3kwm',
+      slug: 'lead-magnet-scorecard',
+      order: 19,
+      alsoIn: ['sales-coaching', 'content-creator-coaching'],
+      seo: {
+        title: 'Lead Magnet Scorecard — How Strong Is Your Lead Magnet?',
+        description:
+          'Score your lead magnet in 60 seconds. Five questions on format, opt-in rate, follow-up, lead data and shareability, plus the one fix that grows your list fastest.',
+        overview:
+          'A lead magnet only earns its place if strangers want it, sign up for it and then take a next step. This 60-second scorecard asks five questions — what your lead magnet is, roughly what share of visitors sign up, what happens straight after, how much you know about a lead before you talk to them and how often people share it — and returns a score plus the single change most likely to grow your email list fastest.',
+        whoFor:
+          'Coaches, consultants, course creators and small-business owners who already offer a PDF, checklist, webinar, email course or quiz — or are about to create their first one — and want a fast, honest read on whether it is pulling its weight.',
+        whatYouLearn: [
+          'How your current lead magnet format compares with higher-converting alternatives',
+          'Whether your opt-in rate suggests a problem with the offer or with the traffic',
+          'Whether new subscribers get a next step or simply a download',
+          'How much qualifying information you capture before a sales conversation',
+          'The one change likely to grow your list fastest',
+        ],
+        sampleQuestions: [
+          'What is your main lead magnet today?',
+          'Roughly what share of people who see it sign up?',
+          'What happens right after someone signs up?',
+          'How much do you know about a new lead before you talk to them?',
+          'How often do people share your lead magnet with others?',
+        ],
+        howItWorks:
+          'Five multiple-choice questions take about a minute. Each answer is scored from zero to three, so the total runs from 0 to 15, and the result explains which answer cost you the most points and what to change first. If you want deeper, line-by-line feedback afterwards, try the AI Offer Review or the 30-Day AI Content Plan on this site. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'What is a lead magnet?',
+            a: 'A lead magnet is something useful you offer in exchange for an email address — a checklist, guide, mini-course, webinar, template or quiz. Its job is to attract the right people and start a relationship that can lead to a sale.',
+          },
+          {
+            q: 'What is a good lead magnet conversion rate?',
+            a: 'It varies widely by traffic source and audience, but a dedicated landing page converting in the low double digits is generally considered healthy, while low single digits usually means the promise, the format or the audience match needs work. If you do not know your rate, measuring it is the first fix.',
+          },
+          {
+            q: 'Do quizzes work better than PDFs as lead magnets?',
+            a: 'Often, because a quiz gives each person a personalized result, collects useful information about their goals and readiness, and is more likely to be shared. A PDF can still work well if it solves a narrow, urgent problem. The scorecard weighs both.',
+          },
+          {
+            q: 'What should happen after someone downloads my lead magnet?',
+            a: 'They should get an immediate, relevant next step — ideally tailored to what they told you — rather than the same generic email sequence as everyone else. Segmenting by interest or answer is one of the quickest ways to lift sales from an existing list.',
+          },
+          {
+            q: 'Is the lead magnet scorecard free?',
+            a: 'Yes. It is free, takes about a minute, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'zxndt49a',
+      slug: 'ai-signature-program-blueprint',
+      order: 20,
+      alsoIn: ['entrepreneur-coaching'],
+      seo: {
+        title: 'Signature Coaching Program Builder — Free AI Blueprint',
+        description:
+          'Turn how you already help clients into a named, premium signature program. Free AI blueprint: framework, format, pricing position and program name ideas.',
+        overview:
+          'Selling hourly sessions makes it hard for clients to see what they are buying and hard for you to raise prices. Answer 13 questions about who you help, the transformation they get, the steps you already take clients through, how you sell today and what you would like to charge, and get a personalized AI Program Blueprint: a Program Readiness rating from 1 to 10, your method turned into a named step-by-step framework, a recommended format, length, inclusions and price positioning, advice on making a paid program worth it when AI advice is free, and three program name ideas with a one-line promise to test.',
+        whoFor:
+          'Coaches, consultants and experts moving from one-off or hourly sessions to a packaged one-to-one, group or hybrid program — from newer coaches with a handful of clients to experienced practitioners preparing a price rise or a group launch.',
+        whatYouLearn: [
+          'Your Program Readiness rating (1–10) and what would raise it',
+          'Your existing method turned into a named, step-by-step framework',
+          'Whether one-to-one, small group, hybrid or self-paced fits your goals and capacity',
+          'What to include beyond calls, and where your price should sit',
+          'Three program name ideas and a one-line promise you can test with prospects',
+        ],
+        sampleQuestions: [
+          'Who do you help? Describe your ideal client in a sentence or two.',
+          'Where are clients when they start, and where are they when you have finished working together?',
+          'Walk through the steps you usually take a client through, in order.',
+          'How do you sell your services today?',
+          'What would you like to charge for your signature program?',
+        ],
+        howItWorks:
+          'Three short parts — who you help, how you work, and pricing and capacity — take about six minutes. The AI looks for the method already hidden in how you describe your work, names and sequences it, and sizes the format to the hours you can give delivery. The market context is a growing one: the ICF 2025 Global Coaching Study counted a record 122,974 coach practitioners worldwide and about US$5.34 billion in coaching revenue, which makes clear packaging one of the simplest ways to stand out. It never invents testimonials or income claims. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'What is a signature coaching program?',
+            a: 'A signature program is a named, packaged offer that takes a specific client from a defined starting point to a defined result through a repeatable sequence of steps, over a set timeframe and at a set price — instead of open-ended sessions sold by the hour.',
+          },
+          {
+            q: 'How do I create a signature coaching program?',
+            a: 'Write down the transformation, list the steps you already take clients through, group them into three to seven named stages, choose a delivery format that fits your capacity, add the support that makes the result more likely, and test a name and a one-line promise with real prospects. The blueprint walks through each step with your answers.',
+          },
+          {
+            q: 'How should I price a coaching program?',
+            a: 'Price against the value of the outcome and your proof rather than your hourly rate, and check it against your capacity: the number of clients you can serve well times the price has to meet your income goal. The report suggests a positioning band based on your experience, proof and format.',
+          },
+          {
+            q: 'Should my program be one-to-one or group?',
+            a: 'One-to-one suits complex, high-stakes or highly personal outcomes and smaller client numbers; group suits a well-tested process and gives clients peer support at a lower price. A hybrid of group sessions plus a few one-to-one calls is a common middle path.',
+          },
+          {
+            q: 'Is the AI program blueprint free?',
             a: 'Yes. It is free, takes about six minutes, and there is no signup required to start.',
           },
         ],

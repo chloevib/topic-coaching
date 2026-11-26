@@ -5,6 +5,8 @@ import type { CategoryFile } from '../schema'
  * 2026-11-24 收录 ai-work-style-quiz（xtgcnq3u，outcome 10 题 5 型）。
  * 引用：Gallup AI 职场使用指标（2026 年 2 月 13% 每日使用；约半数至少偶尔使用）
  *   https://www.gallup.com/699797/indicator-artificial-intelligence.aspx
+ * 2026-11-26 收录 ai-performance-review-prep（aj6wqu7h，ai_quiz 18 题，年终述职季）。
+ *   引用：Kickresume self-review survey https://www.kickresume.com/en/press/self-review-honesty-survey/
  */
 export const careerCoaching: CategoryFile = {
   category: {
@@ -521,6 +523,59 @@ export const careerCoaching: CategoryFile = {
           {
             q: 'Is the AI work style quiz free?',
             a: 'Yes. It is free, takes about three minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'aj6wqu7h',
+      slug: 'ai-performance-review-prep',
+      order: 12,
+      alsoIn: ['leadership-coaching', 'personal-development-coaching'],
+      seo: {
+        title: 'Performance Review Prep — Free AI Self-Review Check',
+        description:
+          'Is your self-review underselling your year? Get a free AI performance review prep report: a 1–10 readiness score, rewritten wins and scripts for the meeting.',
+        overview:
+          'Year-end review season rewards people who arrive with specific evidence and a clear ask — and quietly penalizes everyone who writes a vague list of tasks. Answer 18 questions about your role, your biggest wins and setbacks, how visible your work has been and what you want from the conversation, optionally paste or upload your current draft, and get a personalized AI Performance Review Prep Report: a 1–10 readiness score, a six-part breakdown (evidence, impact, narrative, setbacks, visibility and your ask), your top wins rewritten as impact statements, talking points for a raise or promotion, and a prioritized checklist for the days before the meeting.',
+        whoFor:
+          'Employees, team leads and managers with a self-review or annual review coming up — especially anyone asking for a raise or promotion, anyone whose best work went unnoticed, and career or leadership coaches helping clients prepare for review season.',
+        whatYouLearn: [
+          'Your review readiness score (1–10) and an honest overall verdict',
+          'Which of six review essentials are strong, need work or are missing',
+          'How to turn your top three wins into evidence-backed impact statements',
+          'How to talk about a missed goal or setback without sounding defensive',
+          'Scripts for pushback, budget freezes and a manager who disagrees with your rating',
+        ],
+        sampleQuestions: [
+          'What are your top three wins this year, with numbers or outcomes if you have them?',
+          'How much of your work can you back up with concrete results?',
+          'What was your biggest setback this year, and what did you do about it?',
+          'How aware is your manager of what you actually contributed?',
+          'What exactly will you ask for — a title, a pay range, a project or a budget?',
+        ],
+        howItWorks:
+          'Three short parts — your context, your evidence and the conversation itself — take about eight to ten minutes. The AI reads your answers the way a seasoned manager would, flags where your case is thin, rewrites your strongest wins in a clear situation-action-result style, and sizes its advice to how close your review is. The anxiety is common: in a Kickresume survey of 1,365 workers, only 11% said they feel no fear at all when writing a self-review and more than half said they need outside help to write one. It never invents achievements or numbers for you. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'How do I write a strong self-review?',
+            a: 'Lead with outcomes rather than activities, attach a number or a concrete before-and-after to each win, connect your work to the goals your manager is measured on, name one setback with what you learned, and finish with a specific ask for next year. The report checks your draft against each of these.',
+          },
+          {
+            q: 'How do I avoid underselling myself without sounding arrogant?',
+            a: 'Let evidence do the bragging. A sentence such as "rebuilt the onboarding flow; trial-to-paid rose from 9% to 12%" is factual rather than boastful. Crediting collaborators where it is true also makes your own contribution more believable, not less.',
+          },
+          {
+            q: 'How should I talk about a missed goal in my performance review?',
+            a: 'Name it before your manager does, explain briefly what changed, show what you did in response and what you would do differently. Owning a setback with a clear lesson usually costs far less credibility than leaving it out.',
+          },
+          {
+            q: 'Can I ask for a raise in my annual review?',
+            a: 'Yes — review season is often when budgets are set. Be specific about the number or title, tie it to the evidence in your review, and prepare a fallback ask such as a scope change or a date to revisit if budgets are frozen. The report includes scripts for that conversation.',
+          },
+          {
+            q: 'Is the AI performance review prep report free?',
+            a: 'Yes. It is free, takes about eight to ten minutes, and there is no signup required to start.',
           },
         ],
       },

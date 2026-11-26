@@ -1,6 +1,9 @@
 import type { CategoryFile } from '../schema'
 
-/** niche · 内容创作教练 */
+/**
+ * niche · 内容创作教练
+ * 2026-11-26 收录 ai-30-day-content-plan（xaxr2gdj，ai_quiz 13 题）；现有 2 道自挂题 + alsoIn 交叉题。
+ */
 export const contentCreatorCoaching: CategoryFile = {
   category: {
     slug: 'content-creator-coaching',
@@ -77,6 +80,59 @@ export const contentCreatorCoaching: CategoryFile = {
           {
             q: 'How long does the quiz take, and is it free?',
             a: 'About two minutes for eight questions, and it is free with a personalized result — no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'xaxr2gdj',
+      slug: 'ai-30-day-content-plan',
+      order: 2,
+      alsoIn: ['business-coaching'],
+      seo: {
+        title: 'Free 30-Day Content Plan — AI Content Ideas & Hooks',
+        description:
+          'Not sure what to post next? Get a free 30-day AI content plan: 4 content pillars, weekly themes, 12 post ideas with hooks and a CTA ladder for your platform.',
+        overview:
+          'Feeds are fuller and more generic than ever, so posting more is rarely the answer — posting with a clear point of view for a specific audience is. Answer 13 questions about what you do, who you serve, the questions they bring you, your main platform and how much time you really have, and get a personalized 30-Day AI Content Plan: a Content Readiness rating from 1 to 10, four content pillars with a weekly theme, twelve post ideas with ready-to-use hooks, advice on sounding like yourself rather than like everyone else’s AI, and a call-to-action ladder that moves followers toward your offer.',
+        whoFor:
+          'Coaches, consultants, course creators, freelancers, small-business owners and creators who know they should post consistently but keep stalling on ideas, consistency or turning followers into leads — on LinkedIn, Instagram, TikTok, YouTube, a newsletter or a podcast.',
+        whatYouLearn: [
+          'Your Content Readiness rating (1–10) and the biggest thing holding your content back',
+          'Four content pillars built around your audience’s real questions and your offer',
+          'A weekly theme for the next month, sized to the hours you actually have',
+          'Twelve post ideas with opening hooks for the platform you chose',
+          'A call-to-action ladder that turns attention into email sign-ups, calls or sales',
+        ],
+        sampleQuestions: [
+          'What do you do, and who do you do it for?',
+          'What are the top three questions, struggles or myths your audience brings to you?',
+          'Which one platform should this plan focus on?',
+          'Describe a post that did well for you. Why do you think it worked?',
+          'How much time can you give content each week?',
+        ],
+        howItWorks:
+          'Three short parts — your business and audience, your channels and style, and your capacity — take about five minutes. The AI turns your answers into a month-long plan for one platform, matched to the formats you are comfortable creating and any launches or seasonal moments you mention. The more specific you are about your audience, the sharper the ideas. It is free, needs no signup to start, and pairs well with the Content Creator Style quiz and the AI Search Visibility Review on this site.',
+        faq: [
+          {
+            q: 'How do I plan a month of social media content?',
+            a: 'Start from three or four content pillars tied to your audience’s recurring questions and your offer, give each week a theme, then fill a simple calendar at a frequency you can sustain. Planning around pillars rather than single posts is what keeps you consistent.',
+          },
+          {
+            q: 'What are content pillars?',
+            a: 'Content pillars are the three to five recurring topics your content returns to — for example a how-to pillar, a myth-busting pillar, a behind-the-scenes pillar and a client-story pillar. They make your feed recognizable and make idea generation much faster.',
+          },
+          {
+            q: 'How often should a coach or small business post?',
+            a: 'As often as you can sustain with quality. For most solo businesses two to four thoughtful posts a week on one main platform beats daily posting that burns out after a fortnight. The plan is sized to the time you say you have.',
+          },
+          {
+            q: 'How do I stand out when so much content is AI-written?',
+            a: 'Use what AI cannot invent: your stories, client examples, opinions and specific numbers. Write the hook and the point of view yourself even if you use tools for editing. The plan includes prompts for each pillar that pull that material out of you.',
+          },
+          {
+            q: 'Is the 30-day AI content plan free?',
+            a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
           },
         ],
       },

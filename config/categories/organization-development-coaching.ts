@@ -5,6 +5,8 @@ import type { CategoryFile } from '../schema'
  * 已补 intro + faq，收录 change-readiness-assessment（cu9m4j8h）并促级上线（去 draft）。
  * 另有两个测评通过 alsoIn 交叉归属：team-health-scorecard（team-coaching）、
  * leadership-scorecard（leadership-coaching）。
+ * 2026-11-26 收录 onboarding-experience-scorecard（a7dnfug9）。
+ *   引用：Gallup onboarding https://www.gallup.com/workplace/353096/practices-better-employee-onboarding.aspx
  */
 export const organizationDevelopmentCoaching: CategoryFile = {
   category: {
@@ -101,6 +103,59 @@ export const organizationDevelopmentCoaching: CategoryFile = {
           {
             q: 'How long does it take, and is it free?',
             a: 'About three minutes for twelve scored questions plus a few context questions that do not affect your score. It is free, gives you an instant report with a radar chart, and needs no signup to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'a7dnfug9',
+      slug: 'onboarding-experience-scorecard',
+      order: 2,
+      alsoIn: ['leadership-coaching', 'corporate-coaching'],
+      seo: {
+        title: 'Onboarding Scorecard — Is Your Employee Onboarding Working?',
+        description:
+          'Free 3-minute employee onboarding assessment: rate your last new hire across four areas, get a score out of 48, a radar chart and the gap to fix first.',
+        overview:
+          'Most companies judge onboarding by whether the paperwork got done. This free scorecard judges it by what actually happened to your most recent new hire: whether they were ready on the first morning, whether they can name their 90-day priorities, whether they ask for help without hesitating and when they first got real feedback. Twelve scored questions produce a total out of 48 across four areas — Before Day One, Role Clarity, Connection & Belonging, and Ramp & Feedback — plus a radar chart and the single gap to fix first.',
+        whoFor:
+          'HR and People leaders, hiring managers who onboarded someone this year, founders building their first onboarding process, and HR or OD consultants assessing a client. It works for any company size, from a ten-person startup to a large team inside an enterprise.',
+        whatYouLearn: [
+          'Your onboarding score out of 48 and which of four bands it falls in',
+          'Whether new hires are set up before day one or spend their first week waiting for access',
+          'Whether new people can say what good looks like in their role — and who owns which decisions',
+          'How quickly new hires build relationships outside their own team',
+          'Which single area to fix first, and when to re-score',
+        ],
+        sampleQuestions: [
+          'Think of your most recent new hire. What did they have ready before their first morning?',
+          'If you asked them today to list their top three priorities for the first 90 days, what would happen?',
+          'When they were unsure who owned a decision, what did they do?',
+          'The last time they were stuck on something, how long did it take them to ask for help?',
+          'When did they receive their first piece of specific feedback on real work?',
+        ],
+        howItWorks:
+          'Answer twelve questions about one specific recent hire rather than your average hire — that keeps the answers honest. Each question is worth one to four points; scores roll up into four areas shown on a radar chart, and the total out of 48 maps to a band. A few optional context questions at the end do not affect your score. The gap is common: Gallup research found that only 12% of employees strongly agree their organization does a great job of onboarding, and that new hires are 3.4 times as likely to call their onboarding successful when their manager takes an active role. It takes about three minutes and is free.',
+        faq: [
+          {
+            q: 'What makes employee onboarding effective?',
+            a: 'Four things show up again and again: the new hire is fully equipped before day one, they agree clear 90-day outcomes with their manager early, they are deliberately connected to people beyond their own team, and they get specific feedback on real work within the first few weeks. The scorecard measures each of these.',
+          },
+          {
+            q: 'How long should onboarding last?',
+            a: 'Much longer than an orientation week. Gallup notes that in most jobs it takes a year or more for people to be fully up to speed, so a structured first 90 days followed by regular check-ins through the first year is a sensible minimum.',
+          },
+          {
+            q: 'What is the role of the manager in onboarding?',
+            a: 'It is the biggest single lever. Managers set priorities, explain what good looks like, make introductions and give the first feedback. Gallup found employees are 3.4 times as likely to rate their onboarding as successful when their manager was actively involved.',
+          },
+          {
+            q: 'Can several managers take it for the same company?',
+            a: 'Yes, and that is the most useful way to run it. Ask each manager who onboarded someone this year to answer separately and type the same company or team name, then compare the spread — the question with the biggest disagreement is the best place to start.',
+          },
+          {
+            q: 'Is the onboarding scorecard free?',
+            a: 'Yes. It is free, takes about three minutes, gives an instant score with a radar chart, and needs no signup to start.',
           },
         ],
       },
