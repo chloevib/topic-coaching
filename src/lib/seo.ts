@@ -24,7 +24,20 @@ export function organizationJsonLd() {
     '@id': ORG_ID,
     name: 'RooQuiz',
     url: ORG_URL,
-    logo: absoluteUrl('/opengraph-image'),
+    /*
+     * logo 原先是一个裸 URL 字符串。Google 的 Organization logo 规范要求能读出
+     * 图片尺寸，拿不到就直接忽略这个字段——等于白写。改成 ImageObject 并显式带上
+     * opengraph-image 的实际尺寸（1200×630，见 src/lib/og.tsx），同时给它一个稳定
+     * @id，让别的节点日后能引用同一张图而不是各自复制 URL。
+     */
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${ORG_URL}/#logo`,
+      url: absoluteUrl('/opengraph-image'),
+      width: 1200,
+      height: 630,
+      caption: 'RooQuiz',
+    },
     description:
       'RooQuiz is a no-code, AI-assisted quiz and assessment builder. Coaches use it to create quizzes, capture leads, and understand their clients.',
     // sameAs 只放「同一实体在别处的权威主页」——原先填的是自己的 url，
@@ -203,12 +216,7 @@ export function collectionPageJsonLd(input: {
  * Quiz 的 mainEntityOfPage 也只是个裸 URL 字符串。补上 WebPage 后两类落地页
  * 的实体链对齐：WebSite → WebPage（本页）→ mainEntity=Quiz，breadcrumb → 本页面包屑。
  */
-export function quizPageJsonLd(input: {
-  title: string
-  description: string
-  path: string
-  dateModified?: string
-}) {
+export function quizPageJsonLd(input: { title: string; description: string; path: string; dateModified?: string }) {
   const pageUrl = absoluteUrl(input.path)
   return {
     '@context': 'https://schema.org',

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 /** cairo 上报高度的消息 type（与 apps/cairo/src/lib/embed.ts 的 EMBED_RESIZE_TYPE 保持一致） */
 const EMBED_RESIZE_TYPE = 'rooquiz:embed-resize'
@@ -34,7 +34,8 @@ interface QuizEmbedProps {
  * 监听 cairo 通过 postMessage 上报的高度，做 iframe 自适应，避免内部滚动条。
  */
 export function QuizEmbed({ src, token, allowedOrigin, title, minHeight = 640 }: QuizEmbedProps) {
-  const iframeRef = useRef<HTMLIFrameElement>(null)
+  // 高度全部由 postMessage 驱动，组件从不直接操作 iframe DOM —— 原先那个 iframeRef
+  // 创建后无人读取，属于死代码，一并清掉。
   const [height, setHeight] = useState(minHeight)
 
   useEffect(() => {
@@ -53,14 +54,13 @@ export function QuizEmbed({ src, token, allowedOrigin, title, minHeight = 640 }:
 
   return (
     <iframe
-      ref={iframeRef}
       src={src}
       title={title}
       // 答题器是测评页的主内容且落在首屏内，lazy 会把它排到最后加载，
       // 既拖慢 LCP 也让用户先看到一大块空白占位 → 改为 eager。
       loading="eager"
       allow="clipboard-write; fullscreen"
-      className="w-full rounded-2xl border border-base-300 bg-base-100 shadow-sm"
+      className="border-base-300 bg-base-100 w-full rounded-2xl border shadow-sm"
       style={{ height, minHeight }}
     />
   )

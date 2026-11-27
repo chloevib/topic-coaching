@@ -9,6 +9,7 @@ import { QuizGrid } from '@/components/QuizCard'
 import { cairoOrigin, quizEmbedUrl, quizTakeUrl } from '@/lib/cairo'
 import {
   getDisplayCategory,
+  getFeaturedQuizzes,
   getQuiz,
   getQuizzes,
   getQuizzesUnderCategory,
@@ -45,9 +46,27 @@ export default async function QuizPage({ params }: QuizPageProps) {
   const hydrated = await hydrateQuiz(quiz)
   // 展示归属：草稿分类回退到其所属 Hub，避免面包屑/相关推荐指向没有页面的草稿分类
   const primaryCategory = getDisplayCategory(quiz)
-  const related = (await hydrateQuizzes(primaryCategory ? getQuizzesUnderCategory(primaryCategory) : []))
-    .filter((item) => item.quiz.slug !== quiz.slug)
-    .slice(0, 3)
+  /*
+   * 相关测评：先取同分类的兄弟测评。但站内有 7 个只挂着 1 份测评的 niche——
+   * 那些页面上同分类兄弟为空，整块「More … quizzes」直接不渲染，于是这张测评页
+   * 通往其他测评页的出链只剩页脚那几条，成了内链上的半孤岛（爬虫与读者都走不动）。
+   * 不足 3 条时用首页精选测评补齐：每一张测评页都保证有 3 条深度 1 的横向内链，
+   * 标题按实际来源切换，不会出现「More Golf Coaching quizzes」下面却是别的主题。
+   */
+  const sameCategory = (await hydrateQuizzes(primaryCategory ? getQuizzesUnderCategory(primaryCategory) : [])).filter(
+    (item) => item.quiz.slug !== quiz.slug,
+  )
+  const fillers =
+    sameCategory.length >= 3
+      ? []
+      : (await hydrateQuizzes(getFeaturedQuizzes())).filter(
+          (item) =>
+            item.quiz.slug !== quiz.slug && !sameCategory.some((sibling) => sibling.quiz.slug === item.quiz.slug),
+        )
+  const related = [...sameCategory, ...fillers].slice(0, 3)
+  const relatedHeading = sameCategory.length
+    ? `More ${primaryCategory?.name ?? 'coaching'} quizzes`
+    : 'More free coaching quizzes'
 
   const embedSrc = quizEmbedUrl(quiz.publicToken, quiz.language)
   const takeHref = quizTakeUrl(quiz.publicToken, quiz.language)
@@ -297,9 +316,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
       {related.length ? (
         <section className="bg-base-200">
           <div className="mx-auto max-w-6xl px-4 py-16">
-            <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">
-              More {primaryCategory?.name ?? 'coaching'} quizzes
-            </h2>
+            <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">{relatedHeading}</h2>
             <QuizGrid items={related} />
           </div>
         </section>

@@ -189,9 +189,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
          * niche 页的测评网格是一段没有标题的裸内容，标题大纲缺一层，
          * 爬虫/答案引擎也读不出这块在讲什么。
          */}
-        <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">
+        {/*
+         * 区块标题节奏对齐首页：首页每个 h2 下面都有一句副标题再接网格（mb-2 + p mb-8），
+         * 分类页这块却是 h2 直接贴着卡片（mb-8），两类页面滚起来的呼吸感不一致。
+         * 补一句通用副标题后三类页面的「标题 → 副标题 → 网格」是同一套间距。
+         */}
+        <h2 className={`text-2xl font-bold tracking-tight sm:text-3xl ${quizzes.length ? 'mb-2' : 'mb-8'}`}>
           {hub && children.length ? 'Popular quizzes' : `${category.name} quizzes`}
         </h2>
+        {/* 空状态卡自己已经解释了「这里还没有内容」，再加一句副标题只会重复 */}
+        {quizzes.length ? (
+          <p className="text-base-content/70 mb-8">Free, no signup to start — each takes just a few minutes.</p>
+        ) : null}
         {/* 网格不传 priorityCount：它在 hero + intro 长文之下，基本不在首屏，不抢 eager 带宽 */}
         {quizzes.length ? (
           <QuizGrid items={quizzes} />

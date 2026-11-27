@@ -104,9 +104,15 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               return (
                 <div key={item.slug}>
                   <div className="flex items-center">
+                    {/*
+                     * 触控与反馈对齐桌面版：原先 py-2 的行高只有 ~36px，低于 44px 的
+                     * 可点区建议值，手指在窄屏上容易点空；hover 也只换底色、不换字色、
+                     * 没有过渡，与桌面大面板里的 hover:text-primary + transition-colors
+                     * 不是一种语言。统一成 min-h-11（44px）+ 主色 hover + 过渡。
+                     */}
                     <Link
                       href={`/c/${item.slug}`}
-                      className="hover:bg-base-200 flex-1 rounded-lg px-3 py-2 text-sm font-medium"
+                      className="hover:bg-base-200 hover:text-primary flex min-h-11 flex-1 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors"
                       onClick={close}
                     >
                       {item.name}
@@ -139,7 +145,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                         <li key={child.slug}>
                           <Link
                             href={`/c/${child.slug}`}
-                            className="text-base-content/80 hover:bg-base-200 hover:text-base-content flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
+                            className="text-base-content/80 hover:bg-base-200 hover:text-primary flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors"
                             onClick={close}
                           >
                             {child.emoji ? (
@@ -157,7 +163,11 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               )
             })}
             {/* 与桌面版页头的第二个导航项对齐：首页即全部测评的总入口 */}
-            <Link href="/" className="hover:bg-base-200 rounded-lg px-3 py-2 text-sm font-medium" onClick={close}>
+            <Link
+              href="/"
+              className="hover:bg-base-200 hover:text-primary flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+              onClick={close}
+            >
               All quizzes
             </Link>
           </nav>
