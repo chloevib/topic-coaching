@@ -2,7 +2,7 @@ import type { CategoryFile } from '../schema'
 
 /**
  * niche · 内容创作教练
- * 2026-11-26 收录 ai-30-day-content-plan（xaxr2gdj，ai_quiz 13 题）；现有 2 道自挂题 + alsoIn 交叉题。
+ * 2026-11-26 收录 ai-30-day-content-plan（xaxr2gdj，ai_quiz 13 题）；2026-12-01 收录 ai-course-outline-review（a386p4wy）；现有 3 道自挂题 + alsoIn 交叉题。
  */
 export const contentCreatorCoaching: CategoryFile = {
   category: {
@@ -10,7 +10,7 @@ export const contentCreatorCoaching: CategoryFile = {
     name: 'Content Creator Coach',
     title: 'Content Creator Coaching Quizzes & Assessments',
     description:
-      'Free content-creator quizzes to find your creator style, sharpen your strengths, and grow your audience with intention.',
+      'Free content creator quizzes and AI tools: find your creator style, get a 30-day content plan and review your online course outline before you build it.',
     emoji: '📱',
     heroCopy: 'Grow as a content creator. Short assessments that show your natural strengths and where to focus next.',
     order: 17,
@@ -18,7 +18,7 @@ export const contentCreatorCoaching: CategoryFile = {
     intro: [
       'Content-creator coaching helps you turn scattered posting into a deliberate craft. Instead of copying whatever is trending, you learn to build on your natural strengths — teaching, entertaining, storytelling, or growth strategy — so your content compounds into an audience that actually sticks.',
       'These free quizzes are a fast way to see yourself clearly. Each one is a short self-assessment that names your creator style, surfaces the blind spot quietly capping your growth, and points to the next skill worth building. That matters because the creator economy is now estimated to include well over 200 million people worldwide (Goldman Sachs Research, 2023), so a clear, differentiated style is what separates channels that grow from those that stall.',
-      'Not sure where to start? If you are unsure what makes your content distinctive, take the creator style quiz first. Each assessment takes about two minutes, is free, and gives you a personalized result with a concrete next step.',
+      'Not sure where to start? If you are unsure what makes your content distinctive, take the creator style quiz first. If you know your style but not what to post, the AI 30-day content plan maps your next month. And if you are turning your expertise into an online course, the AI course outline review checks your promise, structure and demand before you record a single video. Each is free and ends with a personalized result and a concrete next step.',
     ],
     faq: [
       {
@@ -31,7 +31,7 @@ export const contentCreatorCoaching: CategoryFile = {
       },
       {
         q: 'Are these content-creator quizzes free?',
-        a: 'Yes. Every quiz on this page is free and takes about two minutes, with a personalized result and no signup required to start.',
+        a: 'Yes. Every quiz on this page is free, takes between two and six minutes, and ends with a personalized result, with no signup required to start.',
       },
       {
         q: 'Is a quiz a substitute for a content strategy?',
@@ -132,6 +132,59 @@ export const contentCreatorCoaching: CategoryFile = {
           },
           {
             q: 'Is the 30-day AI content plan free?',
+            a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'a386p4wy',
+      slug: 'ai-course-outline-review',
+      order: 3,
+      alsoIn: ['business-coaching', 'entrepreneur-coaching'],
+      seo: {
+        title: 'Free AI Course Outline Review — Is Your Course Ready?',
+        description:
+          'Check whether your online course will sell and get finished before you record it. Free AI review: readiness rating, tighter module outline and validation plan.',
+        overview:
+          'Most online courses fail before launch day — not because the content is weak, but because the promise is vague, the structure is too long, or nobody checked demand first. Answer 12 questions about your topic, ideal student, outcome, format, module list, price and evidence of demand — and upload a full outline or sales page if you have one — and get a personalized AI Course Outline Review: a Course Readiness rating from 1 to 10, a six-area breakdown (promise, student fit, structure, practice, completion design and demand evidence), a tightened module-by-module outline with outcomes, and a low-risk validation plan before you build.',
+        whoFor:
+          'Course creators, coaches, trainers, consultants and educators planning a self-paced video course, a live cohort, a hybrid program, an email course or a workshop — whether it is a first course or a relaunch of one that did not sell.',
+        whatYouLearn: [
+          'Your Course Readiness rating (1–10) and a clear verdict',
+          'How your course scores on promise, student fit, structure, practice, completion design and demand evidence',
+          'Why students still pay for a course when AI can explain almost anything for free',
+          'A tightened, module-by-module outline with an outcome for each module',
+          'A low-risk way to validate demand before you record a single video',
+        ],
+        sampleQuestions: [
+          'What is your course about, and what does it promise in one sentence?',
+          'By the end, what will students be able to do — not just know?',
+          'Paste your module list in the order you plan to teach it.',
+          'Which will the course include: exercises, quizzes, worksheets, community, live Q&A or feedback on student work?',
+          'What evidence of demand do you have so far — repeat questions, a waitlist, pre-sales?',
+        ],
+        howItWorks:
+          'Three short parts — the course and the student, format and outline, and demand and launch — take about five minutes. The AI checks whether your promise is specific, whether the modules move a student step by step toward a result they can do, and whether the course is built to be finished: completion rates in large open online courses have stayed stubbornly low for years (Reich & Ruipérez-Valiente, “The MOOC Pivot”, Science, 2019), so practice, feedback and accountability matter as much as content. Your report ends with a tighter outline and a validation plan. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'How do I know if my online course idea will sell?',
+            a: 'Look for evidence before you build: people regularly asking you about the topic, results from teaching it one-to-one or in workshops, a waitlist, or — strongest of all — pre-sales or deposits. Similar courses selling well is a good sign, not proof. The review weighs the evidence you have and suggests the cheapest next test.',
+          },
+          {
+            q: 'How long should an online course be?',
+            a: 'As short as it can be while still getting students to the promised result. Many successful courses take two to ten hours to complete; longer courses suffer more drop-off. Cutting modules that do not move a student toward the outcome usually improves both completion and reviews.',
+          },
+          {
+            q: 'How do I structure a course outline?',
+            a: 'Start from the outcome — what students will be able to do at the end — then work backward into three to eight modules, each with its own small result and a practice task. Put the quickest meaningful win early so students build momentum. The review returns a module-by-module version of your outline with outcomes.',
+          },
+          {
+            q: 'Why do students not finish online courses?',
+            a: 'Common reasons are a course that is longer than it needs to be, little or no practice, no feedback, and nothing that keeps students accountable. Live elements, assignments with feedback and short modules tend to raise completion more than adding more video.',
+          },
+          {
+            q: 'Is the AI course outline review free?',
             a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
           },
         ],

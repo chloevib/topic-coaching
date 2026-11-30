@@ -10,7 +10,7 @@ export const specializedSkills: CategoryFile = {
     name: 'Specialized Skills',
     title: 'Specialized Skills Quizzes: Safety, Driving & More',
     description:
-      'Free practice tests and quizzes for hands-on skills — DMV permit practice, food handler certification prep, and scam and fraud awareness — with instant explanations.',
+      'Free practice tests for hands-on skills — DMV permit practice, food handler certification prep and scam awareness — with instant scores and explanations.',
     emoji: '🎖️',
     heroCopy: 'Certified, hands-on skills start with knowing the rules cold.',
     order: 8,

@@ -11,7 +11,7 @@ export const safetyCoaching: CategoryFile = {
     name: 'Safety Coach',
     title: 'Safety Practice Tests & Quizzes: DMV, Food Handler, Scams',
     description:
-      'Free safety practice tests and awareness quizzes — DMV permit practice test, food handler practice test, and a scam-spotting quiz — with instant scores and explanations.',
+      'Free safety practice tests: a DMV permit practice test, a food handler practice test and a scam-spotting quiz — with instant scores and explanations.',
     emoji: '🦺',
     heroCopy: 'Safe habits are learned habits. Check what you know before it matters.',
     order: 13,

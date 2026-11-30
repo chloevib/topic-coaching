@@ -12,7 +12,7 @@ export const businessCoaching: CategoryFile = {
     slug: 'business-coaching',
     name: 'Business Coaching',
     title: 'Business & Growth Coaching Quizzes',
-    description: 'Assess your growth blockers, founder profile, and business readiness with free business-coaching quizzes.',
+    description: 'Free business coaching quizzes and AI reviews: growth readiness, coaching niche, offer, lead magnet and homepage reviews for coaches and small business owners.',
     emoji: '📈',
     heroCopy: 'Pinpoint what is holding your business back with quick, focused diagnostics.',
     order: 2,
@@ -20,7 +20,7 @@ export const businessCoaching: CategoryFile = {
     intro: [
       'Business coaching helps founders and small-business owners work on the business, not just in it — diagnosing what is actually holding growth back and deciding where to focus limited time and money. Rather than generic advice, it starts from an honest read of your current fundamentals: your offer, your market, your systems, and your finances.',
       'These free business-coaching quizzes are a quick way to get that diagnosis. Each turns a fuzzy worry — "are we ready to grow?", "why does everything depend on me?", "who exactly is my client?" — into something specific, from your growth readiness and founder archetype to your selling style and ideal-client clarity.',
-      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
+      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review; if visitors arrive but do not book, the AI Coaching Website Review checks your homepage; and if your freebie grows your list but not your sales, try the AI Lead Magnet Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
     ],
     faq: [
       {
@@ -413,7 +413,7 @@ export const businessCoaching: CategoryFile = {
       seo: {
         title: 'Lead Magnet Scorecard — How Strong Is Your Lead Magnet?',
         description:
-          'Score your lead magnet in 60 seconds. Five questions on format, opt-in rate, follow-up, lead data and shareability, plus the one fix that grows your list fastest.',
+          'Score your lead magnet in 60 seconds: format, opt-in rate, follow-up, lead data and shareability — plus the one fix that grows your email list fastest.',
         overview:
           'A lead magnet only earns its place if strangers want it, sign up for it and then take a next step. This 60-second scorecard asks five questions — what your lead magnet is, roughly what share of visitors sign up, what happens straight after, how much you know about a lead before you talk to them and how often people share it — and returns a score plus the single change most likely to grow your email list fastest.',
         whoFor:
@@ -507,6 +507,110 @@ export const businessCoaching: CategoryFile = {
           {
             q: 'Is the AI program blueprint free?',
             a: 'Yes. It is free, takes about six minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'sv24sk2z',
+      slug: 'ai-lead-magnet-review',
+      order: 21,
+      alsoIn: ['sales-coaching', 'content-creator-coaching'],
+      seo: {
+        title: 'Free AI Lead Magnet Review — Is Your Freebie Converting?',
+        description:
+          'Find out why your freebie is not growing your list or sales. Free AI lead magnet review: strength rating, new title, 3 better concepts and a 5-email sequence.',
+        overview:
+          'A lead magnet that gets downloads but never turns into calls or sales is quietly costing you clients. Answer 12 questions about what you sell, the freebie you offer, how you promote it and what happens after someone signs up — and upload the lead magnet itself if you want a deeper read — and get a personalized AI Lead Magnet Review: a Lead Magnet Strength rating from 1 to 10, a six-area breakdown (promise, audience fit, quick win, bridge to your offer, promotion and follow-up), a rewritten title, three alternative lead magnet concepts and a five-email welcome sequence outline that leads to your paid offer.',
+        whoFor:
+          'Coaches, consultants, course creators and small business owners who already offer a free guide, checklist, quiz or webinar — or are about to create one — and want it to bring in buyers rather than freebie-seekers.',
+        whatYouLearn: [
+          'Your Lead Magnet Strength rating (1–10) and a plain-language verdict',
+          'Where your freebie is weakest across promise, audience fit, quick win, offer bridge, promotion and follow-up',
+          'Why generic “10 tips” PDFs struggle now that AI tools answer basic questions instantly',
+          'A sharper title plus three alternative lead magnet concepts to test',
+          'A five-email welcome sequence outline that moves new subscribers toward your offer',
+        ],
+        sampleQuestions: [
+          'Which paid offer should your lead magnet lead people toward?',
+          'What specific problem does your freebie solve, and what can someone do right after using it?',
+          'Roughly what share of landing-page visitors sign up?',
+          'What happens after someone signs up — a single download, or a sequence that invites them to buy or book?',
+        ],
+        howItWorks:
+          'Three short parts — your business and audience, the lead magnet itself, and promotion and follow-up — take about five minutes. The AI reads your answers (and your uploaded file, if you add one) against what makes opt-in offers convert today: one specific problem, a fast win, and a natural next step to what you sell. Your report scores six areas, explains the biggest leak and gives you rewritten copy to test this week. It is free and needs no signup to start. If you only want a quick check, the one-minute lead magnet scorecard on this page is a faster first step.',
+        faq: [
+          {
+            q: 'What makes a good lead magnet?',
+            a: 'A good lead magnet solves one specific, urgent problem for one clearly defined audience, delivers a quick win in minutes rather than hours, and leads naturally to the paid offer you want people to buy next. Long, general ebooks usually underperform short, specific tools such as checklists, templates, quizzes and assessments.',
+          },
+          {
+            q: 'Why is my lead magnet not converting into sales?',
+            a: 'The most common reasons are a promise that is too broad, a freebie that attracts people who will never buy, and no follow-up after the download. Many lead magnets also solve a different problem from the one the paid offer solves, so there is no bridge between the two. The review shows which of these applies to yours.',
+          },
+          {
+            q: 'How is this different from the lead magnet scorecard?',
+            a: 'The scorecard is a one-minute, five-question health check that gives you a score and one fix. The AI review takes about five minutes, reads your actual title, offer and follow-up (and your file if you upload it), and returns a rewritten title, three new concepts and a welcome-sequence outline.',
+          },
+          {
+            q: 'What should happen after someone downloads my freebie?',
+            a: 'At minimum, a short welcome sequence that delivers the resource, gives one more useful idea, shares proof, and invites the right people to the next step — a call, a low-priced product or your main offer. Sending a download and then nothing is the most common way list growth fails to turn into revenue.',
+          },
+          {
+            q: 'Is the AI lead magnet review free?',
+            a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'cwfrbj27',
+      slug: 'ai-coaching-website-review',
+      order: 22,
+      alsoIn: ['entrepreneur-coaching'],
+      seo: {
+        title: 'AI Coaching Website Review — Is Your Homepage Converting?',
+        description:
+          'Find out why visitors leave your coaching website without booking. Free AI homepage review with a conversion rating and a rewritten headline and CTA.',
+        overview:
+          'Most coaching websites lose visitors in the first few seconds, before anyone reads the About page. Answer 13 questions about who you help, your main offer, the exact headline and button on your homepage, your traffic and your results — and upload a screenshot for a visual read — and get a personalized AI Homepage Review: a Homepage Conversion rating from 1 to 10, a six-area breakdown (five-second clarity, audience, offer and call to action, proof, trust and conversion path), the doubts stopping visitors from booking, and a rewritten headline, subheadline and call to action you can test this week.',
+        whoFor:
+          'Life, health, business, career, relationship and money coaches — plus consultants and the web designers who build their sites — whose homepage gets visitors but too few discovery calls, or mostly poor-fit inquiries.',
+        whatYouLearn: [
+          'Your Homepage Conversion rating (1–10) and a clear verdict',
+          'Whether a stranger can tell who you help and how within five seconds',
+          'Where your homepage is weakest across clarity, audience, offer and CTA, proof, trust and conversion path',
+          'The specific doubts stopping visitors from booking, and how to answer them on the page',
+          'A rewritten headline, subheadline and call to action, plus how to stand out in AI search tools',
+        ],
+        sampleQuestions: [
+          'Paste your homepage headline and subheadline exactly as they appear.',
+          'What does your main button say, and where does it lead?',
+          'Which of these does your homepage include — testimonials, offer details, a free resource, a booking calendar?',
+          'What best describes your results right now: few visitors, visitors but no inquiries, or poor-fit leads?',
+        ],
+        howItWorks:
+          'Three short parts — your practice, your homepage and your traffic and results — take about five minutes. The AI compares what a visitor sees first with who you say you serve, checks whether the page answers the questions a prospect has before booking, and pinpoints where the path from landing to booking breaks. The stakes are rising: the ICF 2025 Global Coaching Study counted a record 122,974 coach practitioners worldwide, up about 15% since 2023, so a homepage has only seconds to show visitors they are in the right place. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'What should a coaching website homepage include?',
+            a: 'A headline that names who you help and the result they get, a clear primary call to action (usually booking a call or taking a free assessment), a short description of your offer, real client proof, a photo and brief story that build trust, and answers to the two or three objections prospects raise most. Everything else is optional.',
+          },
+          {
+            q: 'Why does my coaching website get visitors but no bookings?',
+            a: 'Usually because the homepage is vague about who it is for, asks for a big commitment too early, or does not show proof. Visitors who cannot tell within a few seconds that they are in the right place leave. The review scores each of these so you know which to fix first.',
+          },
+          {
+            q: 'How can coaches show up in AI search like ChatGPT?',
+            a: 'AI assistants tend to recommend businesses that describe a specific audience and outcome clearly and consistently across their website, profiles and directories, and that have visible reviews and expert content. A homepage that states plainly who you help, where and how makes you easier to cite.',
+          },
+          {
+            q: 'Do I need to upload a screenshot?',
+            a: 'No. The review works from your answers alone, but a desktop or mobile screenshot of the top of your homepage lets the AI comment on layout, visual hierarchy and how the page looks on a phone.',
+          },
+          {
+            q: 'Is the AI homepage review free?',
+            a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
           },
         ],
       },

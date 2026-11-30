@@ -2,12 +2,12 @@ import type { CategoryFile } from '../schema'
 
 /**
  * niche · 语言教练
- * 已上线（非 draft）。现有 3 道测评，均含完整 GEO 内容：
+ * 已上线（非 draft）。现有 5 道测评，均含完整 GEO 内容：
  *   - english-vocabulary-quiz  常见错词/语法陷阱
  *   - language-learning-style-quiz  学习风格分型
  *   - english-level-test  CEFR A1–C2 分级（featured，并 alsoIn exam/academic）
  *   - ielts-readiness-scorecard  IELTS 四项技能+应试策略备考度（2026-11-03 收录，alsoIn exam）
- * 后续可补 english course finder（s8mfg7h6）成完整内链簇。
+ *   - which-english-course-quiz  英语课程类型匹配（2026-12-01 收录 s8mfg7h6，alsoIn learning）
  */
 export const languageCoaching: CategoryFile = {
   category: {
@@ -15,13 +15,13 @@ export const languageCoaching: CategoryFile = {
     name: 'Language Coach',
     title: 'Language Coaching Quizzes & English Tests',
     description:
-      'Free language-coaching quizzes and English tests to check your level, catch common mistakes, and learn a language more effectively.',
+      'Free English tests and language quizzes: check your CEFR level, test IELTS readiness, catch common mistakes and find the English course that fits you.',
     emoji: '🗣️',
     heroCopy: 'Learn a language effectively. Start by seeing exactly where your skills stand today.',
     intro: [
       'Language coaching helps you learn a new language faster by focusing on how you practice, not just how much. A coach helps you set a clear goal, target the gaps holding you back, and build habits that turn study time into real fluency — speaking, listening, reading, and writing with confidence.',
       'These free quizzes are a quick way to benchmark where you are right now. Instead of guessing, you get a concrete score and see the specific mistakes — the tricky vocabulary, grammar traps, and words even native speakers mix up — that separate an intermediate learner from a confident one.',
-      'Start with the quiz that matches your goal, get your result in a few minutes, and use it to decide what to practice next. Each is free, needs no signup to start, and ends with a personalized breakdown.',
+      'Start with the quiz that matches your goal. Not sure of your level? Take the English level test. Preparing for an exam? Try the IELTS readiness scorecard. Comparing classes, apps and tutors? The English course quiz matches your goal, time and learning style to the type of course most likely to stick. Each is free, needs no signup to start, and ends with a personalized breakdown.',
     ],
     faq: [
       {
@@ -228,6 +228,58 @@ export const languageCoaching: CategoryFile = {
           {
             q: 'How long does it take, and is it free?',
             a: 'About four minutes for the 15 questions. It is free and needs no signup to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 's8mfg7h6',
+      slug: 'which-english-course-quiz',
+      order: 5,
+      alsoIn: ['learning-coaching'],
+      seo: {
+        title: 'Which English Course Is Right for Me? Free 3-Minute Quiz',
+        description:
+          'Exam prep, business English, conversation, intensive or 1:1 tutoring? Answer 12 questions about your goal, time and style to find the English course that fits.',
+        overview:
+          'Choosing an English course is mostly guesswork — people sign up for whatever is advertised loudest, then quit because it never matched why they were learning. This free 12-question quiz asks about your real goal, your weekly time, your deadline, how you feel about groups, what is stopping you now and how you like to learn, and matches you to the type of English course that fits: exam preparation, business English, conversation practice, a general structured course, an intensive course, or one-to-one tutoring. It takes about three minutes and also tells you which options to stop considering.',
+        whoFor:
+          'Adult English learners comparing courses, apps or tutors — whether you are preparing for IELTS or another exam, need English for meetings and emails, want to speak without freezing, or are returning after a course that did not stick — plus teachers and schools advising students.',
+        whatYouLearn: [
+          'Which of six course types best fits your goal, schedule and learning style',
+          'Why that format suits you — and which popular options are likely to waste your time and money',
+          'Whether a group class or one-to-one tutoring is the better fit for how you learn',
+          'How your deadline and weekly hours should shape the course you choose',
+        ],
+        sampleQuestions: [
+          'What is the main reason you want to improve your English right now?',
+          'How much time can you realistically give English each week?',
+          'How do you feel about learning in a group?',
+          'You have a free evening to spend on English — what do you actually do?',
+          'What happened the last time you tried to study English?',
+        ],
+        howItWorks:
+          'Twelve multiple-choice questions cover your goal, available time, deadline, group preference, biggest obstacle, preferred lesson style, budget, writing needs and past attempts. Each answer points toward one or more course types, and the type with the strongest match becomes your result, with a short explanation of why it fits and what to look for when you compare providers. If you are not sure of your current level, take the free English level test on this page first — the right course depends on both your goal and your CEFR level. The quiz is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'How do I choose the right English course?',
+            a: 'Start with why you are learning, not with the provider. A fixed deadline such as a visa or university place points to exam preparation; daily work in English points to business English; freezing in conversation points to speaking-focused practice. Then match the format to your time, budget and whether you learn better in a group or one-to-one.',
+          },
+          {
+            q: 'Is a group English class or a private tutor better?',
+            a: 'Groups suit learners who are motivated by other people, want structure and need to keep costs down. One-to-one tutoring suits learners with very specific needs, unpredictable schedules or strong self-consciousness about speaking in front of others. Many learners do best combining a structured course with occasional private sessions.',
+          },
+          {
+            q: 'How many hours does it take to improve my English level?',
+            a: 'Cambridge English guidance suggests roughly 200 guided learning hours to move up one CEFR level, though it varies with your starting point, practice outside class and how close your languages are. That is why weekly time is one of the most important questions in this quiz.',
+          },
+          {
+            q: 'What should I do if I keep missing my target exam score?',
+            a: 'If your general English is solid but your score has stalled, a focused exam-preparation course with timed practice tests and feedback on writing and speaking usually helps more than another general course. The IELTS readiness scorecard on this page shows which skill is holding your band score down.',
+          },
+          {
+            q: 'Is the English course quiz free?',
+            a: 'Yes. It is free, takes about three minutes, and there is no signup required to start.',
           },
         ],
       },
