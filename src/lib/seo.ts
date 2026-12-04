@@ -8,6 +8,17 @@ export function absoluteUrl(path: string): string {
   return new URL(path, env.siteUrl).toString()
 }
 
+/**
+ * 页面对应的 opengraph-image 绝对地址。
+ *
+ * 不能直接拼 `${path}/opengraph-image`：首页的 path 是 '/'，拼出来是
+ * '//opengraph-image'，被 URL 解析成「协议相对地址」，结果是
+ * https://opengraph-image/ 这样一个根本不存在的外站域名。先把结尾斜杠去掉再拼。
+ */
+function pageImageUrl(path: string): string {
+  return absoluteUrl(`${path.replace(/\/+$/, '')}/opengraph-image`)
+}
+
 /** 品牌母公司 RooQuiz 的稳定实体标识（供 JSON-LD 之间 @id 互相引用） */
 const ORG_URL = 'https://rooquiz.com'
 const ORG_ID = `${ORG_URL}/#organization`
@@ -188,6 +199,8 @@ export function collectionPageJsonLd(input: {
   about?: string
   /** 本页测评清单的 anchor（有测评时才传），用于 mainEntity 指向同页 ItemList */
   itemListAnchor?: string
+  /** 本页是否有 BreadcrumbList 节点（首页没有，传 false） */
+  hasBreadcrumb?: boolean
 }) {
   const pageUrl = absoluteUrl(input.path)
   return {
@@ -199,8 +212,9 @@ export function collectionPageJsonLd(input: {
     description: input.description,
     inLanguage: 'en',
     isPartOf: { '@id': WEBSITE_ID },
-    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-    primaryImageOfPage: absoluteUrl(`${input.path}/opengraph-image`),
+    // 首页没有面包屑节点（面包屑从分类页才开始），没有就不要指向一个不存在的 @id
+    ...(input.hasBreadcrumb === false ? {} : { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } }),
+    primaryImageOfPage: pageImageUrl(input.path),
     ...(input.about ? { about: input.about } : {}),
     ...(input.itemListAnchor ? { mainEntity: { '@id': `${pageUrl}#${input.itemListAnchor}` } } : {}),
     isAccessibleForFree: true,
@@ -229,7 +243,7 @@ export function quizPageJsonLd(input: { title: string; description: string; path
     isPartOf: { '@id': WEBSITE_ID },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     mainEntity: { '@id': `${pageUrl}#quiz` },
-    primaryImageOfPage: absoluteUrl(`${input.path}/opengraph-image`),
+    primaryImageOfPage: pageImageUrl(input.path),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     isAccessibleForFree: true,
     publisher: { '@id': ORG_ID },

@@ -97,7 +97,12 @@ export function MobileNav({ items }: { items: NavItem[] }) {
           ref={panelRef}
           className="border-base-300 bg-base-100 absolute inset-x-0 top-full max-h-[80vh] overflow-y-auto border-b shadow-lg"
         >
-          <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
+          {/*
+           * 标签不能也叫 "Main"：桌面版页头那条 <nav aria-label="Main"> 始终在 DOM 里
+           * （只是 md 以下用 hidden 收起），两个同名导航地标会让读屏器的地标列表出现
+           * 两条无法区分的 "Main navigation"。这条改叫 "Mobile" 后两者各有其名。
+           */}
+          <nav aria-label="Mobile" className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
             {items.map((item) => {
               const hasChildren = item.children.length > 0
               const isExpanded = expanded === item.slug

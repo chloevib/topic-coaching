@@ -233,7 +233,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <div className="join join-vertical w-full max-w-3xl">
             {catFaq.map((entry, index) => (
               <div key={index} className="join-item collapse-arrow border-base-300 bg-base-100 collapse border">
-                <input type="checkbox" defaultChecked={index === 0} />
+                {/*
+                 * DaisyUI collapse 的开关就是这个裸 checkbox，它没有任何 label，
+                 * 读屏器 Tab 到它只会念「复选框，未选中」——用户不知道自己站在哪个问题上。
+                 * 补 aria-label（就是问题本身）后，键盘/读屏用户听到的是「展开 <问题>」。
+                 */}
+                <input type="checkbox" aria-label={entry.q} defaultChecked={index === 0} />
                 {/*
                  * FAQ 行原先整行可点却没有任何 hover 反馈——只有右侧箭头暗示可展开，
                  * 鼠标掠过问题文字时页面毫无回应，看着像静态文本。补一层淡底 hover，

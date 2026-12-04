@@ -7,7 +7,7 @@ import { CtaCreateYourOwn } from '@/components/CtaCreateYourOwn'
 import { JsonLd } from '@/components/JsonLd'
 import { QuizGrid } from '@/components/QuizCard'
 import { getFeaturedQuizzes, getHubs, getQuizzes, hydrateQuizzes } from '@/lib/content'
-import { absoluteUrl, buildMetadata, itemListJsonLd } from '@/lib/seo'
+import { absoluteUrl, buildMetadata, collectionPageJsonLd, itemListJsonLd } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: site.tagline,
@@ -37,11 +37,35 @@ export default async function HomePage() {
        * 对结构化数据是不可见的。补一个 ItemList，把首页说清楚是「精选测评清单页」，
        * 每条带标题 + 绝对 URL，同时给爬虫多一条通往测评页的显式发现路径。
        */}
+      {/*
+       * 页面级节点：分类页早有 CollectionPage、测评页早有 WebPage，唯独首页
+       * （全站权重最高的那一页）没有代表「这一页本身」的节点——爬虫拿到的是
+       * Organization + WebSite 两个站点级实体，外加一份悬空的 ItemList，
+       * 三者之间没有任何指向关系。补上之后首页也接进同一条实体链：
+       *   WebSite → CollectionPage（首页）→ mainEntity=ItemList → 各测评
+       * 首页没有面包屑，所以显式传 hasBreadcrumb:false，不去指一个不存在的 @id。
+       */}
+      <JsonLd
+        data={collectionPageJsonLd({
+          title: `${site.name} — ${site.tagline}`,
+          description: site.description,
+          path: '/',
+          about: 'Coaching quizzes and assessments',
+          itemListAnchor: 'featured',
+          hasBreadcrumb: false,
+        })}
+      />
+      {/*
+       * anchor 改成 'featured'：原先走默认值，@id 落在 …/#itemlist，而页面上
+       * 并没有 id="itemlist" 这块——结构化数据里的片段标识指向空处。
+       * 对齐到下面那个 <section id="featured">，「本页主体是这份精选清单」
+       * 才从一句声明变成页面上真实可定位的一块（与分类页 #quizzes/#areas 同一做法）。
+       */}
       <JsonLd
         data={itemListJsonLd(
           `Popular coaching quizzes on ${site.name}`,
           featured.map((item) => ({ name: item.title, url: absoluteUrl(item.href) })),
-          { path: '/' },
+          { path: '/', anchor: 'featured' },
         )}
       />
 

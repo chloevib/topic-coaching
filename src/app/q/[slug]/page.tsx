@@ -125,8 +125,11 @@ export default async function QuizPage({ params }: QuizPageProps) {
       />
       {sampleQuestions.length ? (
         <JsonLd
+          /* anchor 对齐页面上的 <section id="sample-questions">：默认的 #itemlist
+             在页面上不存在，片段标识落空；换成真实锚点后与 #faq 一样可直达 */
           data={itemListJsonLd(`Sample questions from ${hydrated.title}`, sampleQuestions, {
             path: `/q/${quiz.slug}`,
+            anchor: 'sample-questions',
           })}
         />
       ) : null}
@@ -257,7 +260,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
           ) : null}
 
           {sampleQuestions.length ? (
-            <section className="mt-14">
+            <section id="sample-questions" className="mt-14">
               <h2 className="mb-2 text-xl font-bold tracking-tight sm:text-2xl">Sample questions</h2>
               <p className="text-base-content/70 mb-5">
                 A few of the questions you&rsquo;ll answer in the {hydrated.title}:
@@ -294,7 +297,8 @@ export default async function QuizPage({ params }: QuizPageProps) {
               <div className="join join-vertical w-full">
                 {faq.map((entry, index) => (
                   <div key={index} className="join-item collapse-arrow border-base-300 bg-base-100 collapse border">
-                    <input type="checkbox" defaultChecked={index === 0} />
+                    {/* 与分类页一致：collapse 的裸 checkbox 补上 aria-label，否则读屏器念不出是哪一问 */}
+                    <input type="checkbox" aria-label={entry.q} defaultChecked={index === 0} />
                     {/* 与分类页 FAQ 一致：整行可点就要有 hover 反馈，别让它看着像静态文本 */}
                     <div className="collapse-title hover:bg-base-200/60 font-medium transition-colors">{entry.q}</div>
                     <div className="collapse-content text-base-content/70 leading-relaxed">
