@@ -15,7 +15,7 @@ export const lifeCoaching: CategoryFile = {
     intro: [
       'Life coaching helps you close the gap between where you are and where you want to be. Rather than diagnosing problems, it focuses on clarity, direction, and momentum — your values, habits, mindset, and the concrete next step in front of you.',
       'These free life-coaching quizzes are a fast way to start. Each one is a short self-assessment that turns a vague feeling of being stuck into something specific you can name and act on — whether that is a self-sabotage pattern, a procrastination style, a limiting belief, or a confidence gap.',
-      'Not sure where to begin? Pick the quiz that matches the feeling you have most often. If you keep starting things but stall, try the self-sabotage or procrastination quiz. If you talk yourself out of opportunities, start with limiting beliefs or the confidence scorecard. Each takes about five minutes, is free, and gives you a personalized result with a suggested next step.',
+      'Not sure where to begin? Pick the quiz that matches the feeling you have most often. If you keep starting things but stall, try the self-sabotage or procrastination quiz. If you talk yourself out of opportunities, start with limiting beliefs or the confidence scorecard. Setting a New Year’s resolution? Take the habit science quiz to separate habit myths from what the research shows, then turn your goal into an AI 90-day plan. Each takes about five minutes, is free, and gives you a personalized result with a suggested next step.',
     ],
     faq: [
       {
@@ -306,6 +306,59 @@ export const lifeCoaching: CategoryFile = {
           {
             q: 'Is the AI goal plan free?',
             a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'uwxmf5n3',
+      slug: 'habit-science-iq',
+      order: 7,
+      alsoIn: ['personal-development-coaching', 'health-wellness-coaching'],
+      seo: {
+        title: 'Habit Science Quiz — Will Your New Year’s Resolutions Stick?',
+        description:
+          'Is it really 21 days to form a habit? Take this free 14-question habit science quiz and learn what research says makes New Year’s resolutions stick.',
+        overview:
+          'A free, research-backed quiz on what really makes New Year’s resolutions and new habits stick. In 14 questions you test what you know about resolution statistics, the “fresh start effect”, how long habits actually take to form, what happens when you miss a day, if-then planning, habit stacking and temptation bundling. Every answer comes with instant feedback and the study behind it, and you finish with your Habit Science IQ level plus five evidence-based moves to make your next goal last past January.',
+        whoFor:
+          'Anyone setting a New Year’s resolution or restarting a goal that slipped — and life coaches, health coaches, wellness educators and productivity creators running a January challenge who want a quick, credible way to replace habit myths with what the research actually shows.',
+        whatYouLearn: [
+          'Your Habit Science IQ level: Resolution Rookie, Habit Apprentice or Habit Architect',
+          'Why the “21 days to form a habit” rule is a myth, and what the studies found instead',
+          'Why one missed day does not reset your progress — and the “never miss twice” rule',
+          'How if-then plans, habit stacking and temptation bundling make habits easier to keep',
+          'Why “start” goals are kept more often than “stop” goals, plus a 5-step plan for your next resolution',
+        ],
+        sampleQuestions: [
+          'Roughly what share of U.S. adults said they planned to make a New Year’s resolution for 2026?',
+          'In the best-known study on habit formation, how long did it take, on average, for a new daily behavior to become automatic?',
+          'What happened to people’s progress when they skipped a single day of their new habit?',
+          'Which of these is an if-then plan — the planning format with the strongest research support?',
+          'Are resolutions framed as “start doing X” or “stop doing Y” more likely to be kept after a year?',
+        ],
+        howItWorks:
+          'Three short rounds — resolution reality, how habits really form, and the tools that make them stick — take about four minutes. Each question shows the right answer and the research behind it as soon as you respond, drawing on studies such as Lally and colleagues at UCL (a median of 66 days for a new habit to feel automatic), a 2024 systematic review in Healthcare that found individual habit-formation times ranging from 4 to 335 days, and Wharton’s work on the fresh start effect. Your score maps to one of three levels, each with practical next steps. It is free and needs no signup to start.',
+        faq: [
+          {
+            q: 'Does it really take 21 days to form a habit?',
+            a: 'No. The 21-day figure is not supported by habit research. In the best-known study, from University College London, it took a median of 66 days for a new daily behavior to feel automatic, and a 2024 systematic review found individual times ranging from 4 to 335 days depending on the person and the habit. Simple habits form faster; effortful ones like regular exercise can take months.',
+          },
+          {
+            q: 'Why do most New Year’s resolutions fail?',
+            a: 'Usually because of strategy, not willpower: goals that are vague, framed as something to stop rather than start, dependent on motivation, or judged a failure after a few weeks. Research points to specific if-then plans, a consistent time and place, enjoyable routines and realistic timelines as the factors that make habits stick.',
+          },
+          {
+            q: 'What is the fresh start effect?',
+            a: 'Researchers at Wharton found that people are more likely to pursue goals — visiting the gym or searching for diet tips — after “temporal landmarks” such as a new year, month or week, a birthday or a holiday. It means a slipped resolution can be relaunched on the next Monday or the first of the month instead of waiting a year.',
+          },
+          {
+            q: 'What happens if I miss a day of my new habit?',
+            a: 'One missed day does not meaningfully slow habit formation, according to the UCL study. The bigger risk is letting one slip turn into quitting, which is why many coaches recommend a simple “never miss twice” rule.',
+          },
+          {
+            q: 'Is the habit science quiz free?',
+            a: 'Yes. It is free, takes about four minutes, gives instant feedback on every question, and there is no signup required to start.',
           },
         ],
       },
