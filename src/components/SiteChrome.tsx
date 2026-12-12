@@ -145,7 +145,8 @@ export function SiteFooter() {
   const popular = getPopularQuizLinks()
   return (
     <footer className="border-base-300 bg-base-200 border-t">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-12 md:grid-cols-4">
+      {/* 与全站一致的响应式留白：手机上页脚四栏本就摞得很高，py-12 再加一截纯属浪费 */}
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 sm:py-12 md:grid-cols-4">
         <div className="col-span-2 md:col-span-1">
           <div className="mb-2 flex items-center gap-2 font-bold">
             <span aria-hidden className="text-xl">
@@ -209,8 +210,15 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link href="/" className="hover:text-primary font-medium">
-                All quizzes →
+              {/* 箭头位移与卡片 CTA 同一套微交互语言，页脚这条不再是唯一没有反馈的「→」 */}
+              <Link href="/" className="hover:text-primary group font-medium">
+                All quizzes{' '}
+                <span
+                  aria-hidden
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
               </Link>
             </li>
           </ul>

@@ -43,7 +43,7 @@ export function CtaCreateYourOwn({ placement, variant = 'band' }: { placement: s
         aria-hidden
         className="bg-primary-content/10 pointer-events-none absolute -right-20 -bottom-28 -z-10 h-80 w-80 rounded-full blur-3xl"
       />
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 py-16 text-center sm:py-20">
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 py-14 text-center sm:py-20">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{site.cta.band.heading}</h2>
         <p className="text-primary-content/85 max-w-2xl text-lg">{site.cta.band.body}</p>
         <a

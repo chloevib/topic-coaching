@@ -37,8 +37,20 @@ export function QuizCard({ item, priority = false }: { item: HydratedQuiz; prior
             decoding="async"
           />
         ) : (
-          <div aria-hidden className="flex h-full w-full items-center justify-center text-4xl opacity-60">
-            🧭
+          /*
+           * 无封面占位：原先是一个 opacity-60 的裸 emoji 浮在纯 base-200 上，
+           * 同一行里只要有一张卡没封面，那格就像图挂了。改成与分类页空状态
+           * 同一种语言——淡主色渐变底 + 圆角图标片，占位本身也是有设计的一块，
+           * 而不是「这里本该有图」的破洞。纯装饰，aria-hidden 保持不变；
+           * 尺寸由外层 aspect-[16/9] 决定，不产生任何 CLS。
+           */
+          <div
+            aria-hidden
+            className="from-primary/10 to-base-200 dark:from-primary/20 flex h-full w-full items-center justify-center bg-gradient-to-br"
+          >
+            <span className="bg-base-100/70 dark:bg-base-100/40 flex h-14 w-14 items-center justify-center rounded-2xl text-3xl shadow-sm">
+              🧭
+            </span>
           </div>
         )}
       </figure>

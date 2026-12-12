@@ -10,6 +10,7 @@ import { cairoOrigin, quizEmbedUrl, quizTakeUrl } from '@/lib/cairo'
 import {
   getDisplayCategory,
   getFeaturedQuizzes,
+  getParentCategory,
   getQuiz,
   getQuizzes,
   getQuizzesUnderCategory,
@@ -46,6 +47,16 @@ export default async function QuizPage({ params }: QuizPageProps) {
   const hydrated = await hydrateQuiz(quiz)
   // 展示归属：草稿分类回退到其所属 Hub，避免面包屑/相关推荐指向没有页面的草稿分类
   const primaryCategory = getDisplayCategory(quiz)
+  /*
+   * 面包屑第二级：测评挂在 niche 上时，原先的层级是 Home / niche / 测评——
+   * 中间少了 niche 所属的 Hub，可见面包屑与 BreadcrumbList 都把站点说成两层，
+   * 而实际信息架构是 Hub → niche → quiz 三层。补上 Hub 之后：
+   *  - SERP 的面包屑路径与站点真实层级一致，Hub（支柱页）第一次出现在
+   *    每张测评页的路径里；
+   *  - 79 张测评页各多一条指向 Hub 的站内链接，支柱页的内链权重明显变厚。
+   * 测评直接挂在 Hub 上时 getParentCategory 返回 null，层级保持原样，不会多出一级。
+   */
+  const parentCategory = primaryCategory ? getParentCategory(primaryCategory) : null
   /*
    * 相关测评：先取同分类的兄弟测评。但站内有 7 个只挂着 1 份测评的 niche——
    * 那些页面上同分类兄弟为空，整块「More … quizzes」直接不渲染，于是这张测评页
@@ -109,6 +120,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: 'Home', path: '/' },
+          ...(parentCategory ? [{ name: parentCategory.name, path: `/c/${parentCategory.slug}` }] : []),
           ...(primaryCategory ? [{ name: primaryCategory.name, path: `/c/${primaryCategory.slug}` }] : []),
           { name: hydrated.title, path: `/q/${quiz.slug}` },
         ])}
@@ -157,6 +169,15 @@ export default async function QuizPage({ params }: QuizPageProps) {
                     Home
                   </Link>
                 </li>
+                {/* Hub 级：与上面注入的 BreadcrumbList 同步，可见层级不再比结构化数据少一级 */}
+                {parentCategory ? (
+                  <li className="flex items-center gap-x-2">
+                    <span aria-hidden>/</span>
+                    <Link href={`/c/${parentCategory.slug}`} className="hover:text-primary">
+                      {parentCategory.name}
+                    </Link>
+                  </li>
+                ) : null}
                 {primaryCategory ? (
                   <li className="flex items-center gap-x-2">
                     <span aria-hidden>/</span>
@@ -227,7 +248,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
 
           {/* GEO 正文：把测评实质内容以可抓取文本呈现,供答案引擎摘录 */}
           {whatYouLearn.length ? (
-            <section className="mt-14">
+            <section className="mt-12 sm:mt-14">
               <h2 className="mb-5 text-xl font-bold tracking-tight sm:text-2xl">What you&rsquo;ll learn</h2>
               <ul className="space-y-3">
                 {whatYouLearn.map((point, index) => (
@@ -260,12 +281,20 @@ export default async function QuizPage({ params }: QuizPageProps) {
           ) : null}
 
           {sampleQuestions.length ? (
-            <section id="sample-questions" className="mt-14">
+            <section id="sample-questions" className="mt-12 sm:mt-14">
               <h2 className="mb-2 text-xl font-bold tracking-tight sm:text-2xl">Sample questions</h2>
               <p className="text-base-content/70 mb-5">
                 A few of the questions you&rsquo;ll answer in the {hydrated.title}:
               </p>
-              <ol className="text-base-content/80 marker:text-base-content/40 list-decimal space-y-3 pl-6">
+              {/*
+               * 样题是「从测评里原样摘出来的一段内容」，不是页面自己的正文——
+               * 原先它和上下文一样是裸列表，读者分不出哪几行是引用过来的题目。
+               * 收进一张与全站同规范的面板（rounded-2xl + border-base-300 +
+               * 淡一档的 base-200 底）后，这块在长页面里一眼可辨，也是本页
+               * 答案引擎最爱摘录的区块——视觉上的边界同时就是语义上的边界。
+               * 底色用 base-200/60，dim 暗色下再淡一档避免与卡片抢对比。
+               */}
+              <ol className="border-base-300 bg-base-200/60 text-base-content/80 marker:text-base-content/40 dark:bg-base-200/40 list-decimal space-y-3 rounded-2xl border py-6 pr-6 pl-10">
                 {sampleQuestions.map((question, index) => (
                   <li key={index} className="pl-1">
                     {question}
@@ -276,14 +305,14 @@ export default async function QuizPage({ params }: QuizPageProps) {
           ) : null}
 
           {whoFor ? (
-            <section className="mt-14">
+            <section className="mt-12 sm:mt-14">
               <h2 className="mb-5 text-xl font-bold tracking-tight sm:text-2xl">Who this quiz is for</h2>
               <p className="text-base-content/80 leading-relaxed">{whoFor}</p>
             </section>
           ) : null}
 
           {howItWorks ? (
-            <section className="mt-14">
+            <section className="mt-12 sm:mt-14">
               <h2 className="mb-5 text-xl font-bold tracking-tight sm:text-2xl">How it works</h2>
               <p className="text-base-content/80 leading-relaxed">{howItWorks}</p>
             </section>
@@ -292,7 +321,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
           {/* FAQ */}
           {faq.length ? (
             // id 与 FAQPage 节点的 @id（…#faq）对齐，锚点可直达问答块
-            <section id="faq" className="mt-14">
+            <section id="faq" className="mt-12 sm:mt-14">
               <h2 className="mb-5 text-xl font-bold tracking-tight sm:text-2xl">Frequently asked questions</h2>
               <div className="join join-vertical w-full">
                 {faq.map((entry, index) => (
@@ -310,7 +339,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
             </section>
           ) : null}
 
-          <div className="mt-14">
+          <div className="mt-12 sm:mt-14">
             <CtaCreateYourOwn placement={`quiz-${quiz.slug}`} variant="inline" />
           </div>
         </div>
@@ -319,7 +348,7 @@ export default async function QuizPage({ params }: QuizPageProps) {
       {/* Related */}
       {related.length ? (
         <section className="bg-base-200">
-          <div className="mx-auto max-w-6xl px-4 py-16">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
             <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">{relatedHeading}</h2>
             <QuizGrid items={related} />
           </div>

@@ -71,8 +71,17 @@ export default async function HomePage() {
 
       {/* Hero */}
       {/* 暗色打磨：primary/10 的 hero 渐变在 dim 主题下几乎看不见，dark: 提一档 */}
+      {/*
+       * 间距节奏改为响应式（本周全站统一）：区块留白原先是写死的 py-16 / hero py-20，
+       * 这套数值是按 1440 宽的桌面定的——搬到 375 的手机上，一屏只有 812px 高，
+       * 光上下留白就吃掉 160–240px，首屏常常只剩一张半卡片，整站在手机上读起来
+       * 「空得发虚」，还得多滑好几屏才能看完同样的内容。
+       * 改成 py-12 sm:py-16（hero py-14 sm:py-20）后，桌面观感完全不变，
+       * 手机上每个区块省出 2rem、首屏能多露出半张卡——移动端观感的直接提升。
+       * 首页 / 分类页 / 测评页 / CTA 色带同步，全站仍是同一套节奏。
+       */}
       <section className="from-primary/10 to-base-100 dark:from-primary/20 bg-gradient-to-b">
-        <div className="mx-auto max-w-5xl px-4 py-20 text-center">
+        <div className="mx-auto max-w-5xl px-4 py-14 text-center sm:py-20">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             {site.hero.titleLead} <span className="text-primary">{site.hero.titleHighlight}</span>
           </h1>
@@ -116,7 +125,7 @@ export default async function HomePage() {
       </section>
 
       {/* Featured quizzes —— 首屏下方第一屏，前 3 张封面按 LCP 候选走 eager */}
-      <section id="featured" className="mx-auto max-w-6xl px-4 py-16">
+      <section id="featured" className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-3xl">Popular quizzes</h2>
         <p className="text-base-content/70 mb-8">Start here — our most-taken coaching assessments.</p>
         <QuizGrid items={featured} priorityCount={3} />
@@ -124,7 +133,7 @@ export default async function HomePage() {
 
       {/* Categories */}
       <section id="categories" className="bg-base-200">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-3xl">Explore by topic</h2>
           <p className="text-base-content/70 mb-8">Find the coaching area that fits where you are right now.</p>
           <CategoryGrid categories={hubs} />
@@ -139,7 +148,7 @@ export default async function HomePage() {
        * 淡色底 + 主色数字」，弱化后不再和主 CTA 抢注意力，dark: 提一档保证暗色可见。
        * 文案同时从居中改为左对齐——三张卡片的正文左对齐后基线整齐，比居中耐读。
        */}
-      <section className="mx-auto max-w-5xl px-4 py-16">
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
         <h2 className="mb-2 text-center text-2xl font-bold tracking-tight sm:text-3xl">How it works</h2>
         <p className="text-base-content/70 mb-8 text-center">Three steps, a few minutes, no account needed.</p>
         <ol className="grid grid-cols-1 gap-5 sm:grid-cols-3">

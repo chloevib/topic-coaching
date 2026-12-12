@@ -118,7 +118,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       {/* 暗色打磨：与首页 hero 保持同一档渐变强度 */}
       <section className="from-primary/10 to-base-100 dark:from-primary/20 bg-gradient-to-b">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           {/* 面包屑：ol 有序列表 + aria-label，与顶部注入的 BreadcrumbList 结构化数据对齐 */}
           <nav aria-label="Breadcrumb" className="text-base-content/70 mb-3 text-sm">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -154,7 +154,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
        * 首段用大一号字重当引言，让「hero → 引言 → 后续段落」有层级递减。
        */}
       {intro.length ? (
-        <section className="mx-auto max-w-6xl px-4 pt-16">
+        <section className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
           <div className="text-base-content/80 max-w-3xl space-y-4">
             {intro.map((paragraph, index) => (
               <p
@@ -171,7 +171,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {/* Hub 页：先展示旗下分类，供用户下钻 */}
       {hub && children.length ? (
         // id 与顶部注入的 ItemList @id（…#areas）对齐，锚点可直达这块子分类网格
-        <section id="areas" className="mx-auto max-w-6xl px-4 pt-16">
+        <section id="areas" className="mx-auto max-w-6xl px-4 pt-12 sm:pt-16">
           <h2 className="mb-2 text-2xl font-bold tracking-tight sm:text-3xl">Coaching areas</h2>
           <p className="text-base-content/70 mb-8">Explore a focus within {category.name}.</p>
           <CategoryGrid categories={children} />
@@ -183,7 +183,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
        * 原先页面上并没有这个锚点，结构化数据里的片段标识落在空处。补上之后
        * 「本页主体就是这份测评清单」从声明变成页面上真实可定位的一块。
        */}
-      <section id="quizzes" className="mx-auto max-w-6xl px-4 py-16">
+      <section id="quizzes" className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         {/*
          * 测评列表一律带 h2：原先只有「Hub 且有子分类」时才给标题，
          * niche 页的测评网格是一段没有标题的裸内容，标题大纲缺一层，
@@ -227,7 +227,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {/* GEO：分类级 FAQ（FAQPage 结构化数据已在顶部注入） */}
       {catFaq.length ? (
         // id 与 FAQPage 节点的 @id（…#faq）对齐
-        <section id="faq" className="mx-auto max-w-6xl px-4 py-16">
+        <section id="faq" className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           {/* FAQ 同样收到 3xl：答案是整段散文，横跨整幅容器时行长失控 */}
           <h2 className="mb-5 text-2xl font-bold tracking-tight sm:text-3xl">Frequently asked questions</h2>
           <div className="join join-vertical w-full max-w-3xl">
@@ -255,7 +255,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       ) : null}
 
       <section className="bg-base-200">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <h2 className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">{relatedHeading}</h2>
           <CategoryGrid categories={relatedCategories} />
         </div>
