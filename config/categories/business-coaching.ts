@@ -6,13 +6,15 @@ import type { CategoryFile } from '../schema'
  * 引用：Ahrefs「AI Overviews Reduce Clicks by 58%」https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
  * 2026-11-26 收录：lead-magnet-scorecard（qfkt3kwm）、ai-signature-program-blueprint（zxndt49a）。
  *   引用：ICF 2025 Global Coaching Study（表单内引述 122,974 名教练、US$5.34B）。
+ * 2026-12-15 收录：ai-pricing-review（mttz3y74）。
+ *   引用：Upwork Future Workforce Index 2026 https://www.upwork.com/research/research-future-workforce-index-2026
  */
 export const businessCoaching: CategoryFile = {
   category: {
     slug: 'business-coaching',
     name: 'Business Coaching',
     title: 'Business & Growth Coaching Quizzes',
-    description: 'Free business coaching quizzes and AI reviews: growth readiness, coaching niche, offer, lead magnet and homepage reviews for coaches and small business owners.',
+    description: 'Free business coaching quizzes and AI reviews: growth readiness, niche, offer, pricing, lead magnet and homepage reviews for coaches and small businesses.',
     emoji: '📈',
     heroCopy: 'Pinpoint what is holding your business back with quick, focused diagnostics.',
     order: 2,
@@ -20,7 +22,7 @@ export const businessCoaching: CategoryFile = {
     intro: [
       'Business coaching helps founders and small-business owners work on the business, not just in it — diagnosing what is actually holding growth back and deciding where to focus limited time and money. Rather than generic advice, it starts from an honest read of your current fundamentals: your offer, your market, your systems, and your finances.',
       'These free business-coaching quizzes are a quick way to get that diagnosis. Each turns a fuzzy worry — "are we ready to grow?", "why does everything depend on me?", "who exactly is my client?" — into something specific, from your growth readiness and founder archetype to your selling style and ideal-client clarity.',
-      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review; if visitors arrive but do not book, the AI Coaching Website Review checks your homepage; and if your freebie grows your list but not your sales, try the AI Lead Magnet Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
+      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review; if you are setting next year’s rates, run the AI Pricing Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review; if visitors arrive but do not book, the AI Coaching Website Review checks your homepage; and if your freebie grows your list but not your sales, try the AI Lead Magnet Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
     ],
     faq: [
       {
@@ -611,6 +613,59 @@ export const businessCoaching: CategoryFile = {
           {
             q: 'Is the AI homepage review free?',
             a: 'Yes. It is free, takes about five minutes, and there is no signup required to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'mttz3y74',
+      slug: 'ai-pricing-review',
+      order: 23,
+      alsoIn: ['entrepreneur-coaching', 'sales-coaching'],
+      seo: {
+        title: 'Free AI Pricing Review — Are Your Coaching Rates Ready for 2027?',
+        description:
+          'Undercharging? Free AI pricing review for coaches and freelancers: a 1–10 pricing score, AI-risk check, objection scripts and a 2027 rate-raise plan.',
+        overview:
+          'Most coaches and freelancers set a price once and then avoid touching it, even as their results, demand and the market change around them. Answer 16 questions about what you sell, how you charge, how full your calendar is, the objections you hear and how much of your work AI could replace — optionally upload your pricing page or a recent proposal — and get a personalized AI Pricing Review: a Pricing Health Score from 1 to 10 with a clear verdict, six pricing factors rated Strong, Needs work or Missing, an honest read of your “I could just do this with AI” risk, word-for-word answers to your toughest objections, and a prioritized plan to raise your rates for 2027 without losing your best clients.',
+        whoFor:
+          'Coaches, consultants, freelancers, agency owners and course or group-program creators planning next year’s prices — especially if you have not raised rates in a year or more, your calendar is filling up, or prospects keep comparing you with cheaper options or AI tools. Business coaches can also use it to diagnose pricing problems with their own clients.',
+        whatYouLearn: [
+          'Your Pricing Health Score (1–10) and whether you are underpriced, roughly right or ready for a premium tier',
+          'How you rate on value clarity, proof, pricing model fit, demand signal, price confidence and raise readiness',
+          'How exposed your offer is to AI substitution, and how to reposition around outcomes, judgment and accountability',
+          'Natural, word-for-word responses to objections like “it’s too expensive” or “I can find someone cheaper”',
+          'A suggested increase for new clients, a rate-increase email for existing clients, and a 14-day checklist before January',
+        ],
+        sampleQuestions: [
+          'In one sentence, what do you sell, who is it for, and what result do they get?',
+          'When did you last raise your prices?',
+          'How full is your calendar right now — under half booked, or fully booked with a waitlist?',
+          'How confident do you feel saying your price out loud on a sales call?',
+          'How much of your deliverable could a client realistically produce with today’s AI tools?',
+        ],
+        howItWorks:
+          'Three short parts — your offer and current pricing, your value and sales signals, and your AI exposure and 2027 goals — take about six to eight minutes. The AI weighs simple demand signals (how booked you are, how often proposals close and how long since your last raise) against how clearly you communicate value, then explains where your offer sits in a market that is splitting in two: Upwork’s Future Workforce Index 2026 found that freelancers doing AI-related work on its marketplace earned about 34% more per hour, while lower-complexity AI execution is becoming less lucrative as it scales. Any price it suggests is reasoned from your own numbers, never from invented market rates, and it makes no income promises. It is free, needs no signup to start, and the report can be downloaded as a PDF.',
+        faq: [
+          {
+            q: 'How do I know if I’m undercharging as a coach or freelancer?',
+            a: 'Common signs are a full or nearly full calendar, a high close rate on proposals, clients who rarely push back on price, and no rate increase in a year or more. If several of these are true, demand is likely ahead of your price. The review checks these signals against your answers and gives a clear verdict.',
+          },
+          {
+            q: 'How much should I raise my rates for 2027?',
+            a: 'There is no universal number — it depends on your current price, how booked you are, your proof and your income goal. A common approach is to raise prices for new clients first and give existing clients notice. The review suggests a range reasoned from your own figures and shows the simple math against your goal.',
+          },
+          {
+            q: 'How do I tell existing clients I’m raising my prices?',
+            a: 'Give clear notice (often 30–60 days), explain the change briefly in terms of the value and results you deliver, and consider grandfathering loyal clients for a period. Keep it short and confident rather than apologetic. The review includes a ready-to-use rate-increase email you can adapt.',
+          },
+          {
+            q: 'Will AI make my services cheaper?',
+            a: 'For work a client could produce with a prompt, prices are under pressure. For work built on judgment, accountability, customization and results, expertise is increasingly a premium. The review estimates how exposed your offer is and suggests concrete ways to move it toward the side of the market clients still pay well for.',
+          },
+          {
+            q: 'Is the AI pricing review free?',
+            a: 'Yes. It is free, takes about six to eight minutes, and there is no signup required to start. Uploading a pricing page or proposal is optional.',
           },
         ],
       },
