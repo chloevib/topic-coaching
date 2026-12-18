@@ -43,6 +43,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     title: category.title,
     description: category.description,
     path: `/c/${category.slug}`,
+    /*
+     * 上线但一份测评都没挂的分类（目前 3 个）正文只有一个空状态卡，
+     * 属于标准的薄页面：送进索引排不上，还会稀释站点整体质量评估。
+     * noindex + follow 先摘出去，内链权重照常流动；每日任务一旦给它挂上
+     * 测评，这个判断自动翻回可索引，不需要谁记得回来改。
+     */
+    noindex: getQuizzesUnderCategory(category).length === 0,
   })
 }
 
@@ -144,6 +151,29 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           {/* hero 文案收在 3xl 内：一句副标题横跨 1152px 会散架，读起来也费劲 */}
           <h1 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-4xl">{category.title}</h1>
           <p className="text-base-content/70 mt-4 max-w-3xl text-lg">{category.heroCopy ?? category.description}</p>
+          {/*
+           * 分类页 hero 元信息行：测评页 hero 早就有一行胶囊（分类 · Free · no signup），
+           * 分类页却是「面包屑 → 标题 → 一段话」就直接断掉——同一个站的两类落地页
+           * 开头长得不一样，而且进来的人在滚到网格之前完全不知道这个主题到底有
+           * 多少东西、要不要注册。补上与测评页同规格的胶囊后：三类页面的 hero
+           * 收尾统一，用户在首屏就拿到「厚薄 + 免费」这两条最关键的信息觅食线索
+           * （数量由清单实时统计，空分类老实显示 Coming soon，不和下面的空状态打架）。
+           */}
+          <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+            <span className="border-primary/30 bg-primary/10 text-primary dark:bg-primary/20 rounded-full border px-3 py-1 text-xs font-medium">
+              {quizzes.length
+                ? `${quizzes.length} ${quizzes.length === 1 ? 'quiz' : 'quizzes'}`
+                : 'Quizzes coming soon'}
+            </span>
+            {hub && children.length ? (
+              <span className="border-base-300 bg-base-100 text-base-content/70 rounded-full border px-3 py-1 text-xs font-medium">
+                {children.length} coaching {children.length === 1 ? 'area' : 'areas'}
+              </span>
+            ) : null}
+            <span className="border-base-300 bg-base-100 text-base-content/70 rounded-full border px-3 py-1 text-xs font-medium">
+              Free · no signup
+            </span>
+          </div>
         </div>
       </section>
 

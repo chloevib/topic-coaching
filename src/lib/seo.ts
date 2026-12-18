@@ -113,6 +113,13 @@ interface PageMetaInput {
   description: string
   /** 站内相对路径，用于 canonical */
   path: string
+  /**
+   * 把本页从索引里摘出去（仍然 follow，站内链接权重照常流动）。
+   * 用于「页面存在、但此刻没有实质内容」的情况——目前只有 0 份测评的上线分类页：
+   * 那种页面正文只剩一个 "No quizzes here yet" 空状态，送进索引就是典型的薄页面，
+   * 排不上还拖累站点整体质量评估。一旦每日任务给它挂上测评，这里自动恢复可索引。
+   */
+  noindex?: boolean
 }
 
 /**
@@ -126,6 +133,8 @@ export function buildMetadata(input: PageMetaInput): Metadata {
     title: input.title,
     description: input.description,
     alternates: { canonical },
+    // follow 保持 true：薄页面不值得进索引，但它指向 Hub / 兄弟分类的内链照常算数
+    ...(input.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: input.title,
       description: input.description,
