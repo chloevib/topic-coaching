@@ -670,5 +670,58 @@ export const businessCoaching: CategoryFile = {
         ],
       },
     },
+    {
+      publicToken: '38hnc37z',
+      slug: 'lead-gen-quiz-type-finder',
+      order: 24,
+      alsoIn: ['sales-coaching', 'content-creator-coaching'],
+      seo: {
+        title: 'Which Lead Generation Quiz Should You Launch? Quiz Funnel Finder',
+        description:
+          'Answer 5 questions about how you sell and get the lead-gen quiz format that fits your funnel: personality quiz, scorecard, product finder or level test.',
+        overview:
+          'Quizzes are one of the highest-converting lead magnets, but only when the format matches how a business sells. ConvertFlow\'s September 2026 benchmark of 1,063 quiz campaigns found quiz landing pages capturing leads from about 11% of visitors on average, well above a typical static opt-in form. This free 60-second quiz asks five questions — what you sell, where new leads stall, what should happen after the quiz, how long people will spend and what result you want to hand them — and recommends one of four quiz-funnel formats: a shareable personality quiz, a lead-qualifying scorecard, a product recommendation quiz or a placement test, with ready-made templates to launch it.',
+        whoFor:
+          'Coaches, consultants, course creators, tutors, e-commerce and membership businesses who want to add a quiz to their funnel but are not sure which type to build — or who already have a quiz that collects emails without turning them into calls, sales or enrolments.',
+        whatYouLearn: [
+          'Which of four quiz-funnel formats fits your business model and sales process',
+          'Why a personality quiz grows reach, a scorecard books calls, a recommendation quiz sells and a level test enrols',
+          'Where to place the email gate and what the result page should do next',
+          'How long your quiz should be for the result you want to deliver',
+          'Ready-made templates to launch the recommended format the same day',
+        ],
+        sampleQuestions: [
+          'What do you mainly sell — coaching, courses, products or content?',
+          'Where does a new lead usually get stuck?',
+          'What should happen right after someone finishes your quiz?',
+          'How much time can you reasonably ask people to spend on it?',
+          'Would you rather hand people a type, a score, a shortlist or a level?',
+        ],
+        howItWorks:
+          'Five multiple-choice questions take under a minute. Each answer points toward one of four formats — the Share Magnet, the Lead Qualifier, the Matchmaker or the Placement Test — and the format with the most votes becomes your recommendation, with templates you can adapt. Benchmark above: ConvertFlow lead generation quiz funnel benchmark, September 2026. If you already run a lead magnet, pair this with the Lead Magnet Scorecard or the AI Lead Magnet Review on this site. Free, no signup required to start.',
+        faq: [
+          {
+            q: 'What is a lead generation quiz?',
+            a: 'A lead generation quiz is an interactive quiz that gives each person a personalized result in exchange for their email or a next step, such as booking a call. Because people answer questions about their goals and situation, it also tells you who the lead is before you ever speak to them.',
+          },
+          {
+            q: 'What type of quiz converts best for lead generation?',
+            a: 'It depends on what you sell. Personality quizzes tend to get shared the most, scorecards work best for service businesses that sell through discovery calls, product recommendation quizzes suit stores with many options, and level or placement tests suit education and training. The best converter is the format that matches your next step.',
+          },
+          {
+            q: 'What is a good quiz conversion rate?',
+            a: 'Benchmarks depend on how the rate is measured. ConvertFlow\'s 2026 data put quiz landing pages at roughly 11% of all visitors becoming leads, while quiz platforms that measure only people who start the quiz commonly report around 40%. Track both numbers so you know whether to fix your traffic or your quiz.',
+          },
+          {
+            q: 'How many questions should a lead generation quiz have?',
+            a: 'Most lead-gen quizzes work best at about 5 to 12 questions. Keep fun, shareable quizzes short; scorecards and placement tests can be longer if the result is detailed enough to be worth the time.',
+          },
+          {
+            q: 'Is the quiz funnel finder free?',
+            a: 'Yes. It is free, takes under a minute, and needs no signup to start.',
+          },
+        ],
+      },
+    },
   ],
 }

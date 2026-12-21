@@ -7,7 +7,7 @@ export const financialCoaching: CategoryFile = {
     name: 'Financial Coach',
     title: 'Financial Coaching Quizzes & Assessments',
     description:
-      'Free financial coaching quizzes — discover your money personality, test your financial IQ, and score your financial wellness and debt payoff readiness.',
+      'Free financial coaching quizzes — find your money personality and 2027 money reset style, test your financial IQ, and score your debt payoff readiness.',
     emoji: '💰',
     heroCopy: 'Money stress is rarely about the math. Start by understanding how you actually relate to money.',
     order: 12,
@@ -16,7 +16,7 @@ export const financialCoaching: CategoryFile = {
       'Financial coaching is about behavior, not just budgets. Most money problems are not caused by a lack of information — they come from the habits, emotions, and beliefs that quietly drive how we earn, spend, save, and worry. A good financial coach helps you see those patterns clearly and build a plan that fits how you actually think about money.',
       'It matters more than ever. Surveys in 2025 found that roughly 7 to 9 in 10 Americans feel some form of financial stress, and most say money worries disrupt their sleep, relationships, and focus at work. Naming what is really going on with your money is the first step to loosening that grip.',
       'Debt is where that shows up most clearly. Americans carried about $1.26 trillion in credit card balances in the second quarter of 2026, part of $18.77 trillion in total household debt, and the households that clear their balances are usually not the ones with the best spreadsheet. Behavioural research on debt repayment found that people who close accounts one at a time are significantly more likely to eliminate all their debt, whatever the interest-rate maths says — readiness and momentum beat optimisation.',
-      'These free financial-coaching quizzes are a fast, judgment-free place to begin. Discover your money personality, pressure-test your financial knowledge, score your overall financial wellness, or rate how ready you actually are to become debt-free. When you want a plan rather than a score, three AI planners build one from your own numbers: a Budget Reset Plan that finds your money leaks, a Debt Payoff Plan that compares avalanche and snowball on your actual balances, and a seasonal Holiday Money Plan for getting through gift season without new debt. Each takes just a few minutes, is free, and ends with a personalized result and a practical next step — no signup required to start.',
+      'These free financial-coaching quizzes are a fast, judgment-free place to begin. Discover your money personality, pressure-test your financial knowledge, score your overall financial wellness, or rate how ready you actually are to become debt-free. When you want a plan rather than a score, three AI planners build one from your own numbers: a Budget Reset Plan that finds your money leaks, a Debt Payoff Plan that compares avalanche and snowball on your actual balances, and a seasonal Holiday Money Plan for getting through gift season without new debt. Setting a New Year money goal? The Money Reset Style quiz matches you to the 2027 resolution most likely to stick — saving, debt, spending or income — with a 30-day starter plan. Each takes just a few minutes, is free, and ends with a personalized result and a practical next step — no signup required to start.',
     ],
     faq: [
       {
@@ -360,6 +360,59 @@ export const financialCoaching: CategoryFile = {
           {
             q: 'Is the AI debt payoff planner free?',
             a: 'Yes. The quiz and your full game plan are free, take about five minutes, and need no signup to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: '24wn3hpf',
+      slug: 'money-reset-style',
+      order: 8,
+      alsoIn: ['life-coaching'],
+      seo: {
+        title: 'Money Reset Style Quiz: Pick a 2027 Money Resolution That Sticks',
+        description:
+          'Free 3-minute money resolution quiz: find your 2027 Money Reset Style out of 5, your blind spot, and 3 concrete moves for your first 30 days.',
+        overview:
+          'Saving more money is once again America\'s top financial resolution — 41% chose it in Fidelity\'s 2027 Financial Resolutions Study of 3,009 U.S. adults, ahead of paying down debt (32%) and spending less (26%). Yet most money resolutions fade because people pick the goal that sounds right rather than the one that fits where they actually are. This free 12-question quiz looks at your cash cushion, debt, spending visibility and income, then matches you to one of five Money Reset Styles — the Safety-Net Builder, Debt Crusher, Spending Editor, Future Investor or Income Grower — with the resolution most likely to stick for you in 2027.',
+        whoFor:
+          'Anyone setting a New Year money goal who has started and dropped one before — especially people torn between building savings, paying off credit cards, cutting spending or earning more. Financial coaches and budgeting educators can also use it to sort clients by their most pressing money priority.',
+        whatYouLearn: [
+          'Your Money Reset Style out of five profiles, and why it fits your current situation',
+          'The strengths you can build on and the blind spot most likely to derail your plan',
+          'Three concrete moves for the first 30 days of 2027',
+          'A matched practice or tool — from a one-month buffer tracker to a debt thermometer or a weekly money date',
+          'How to sequence savings, debt payoff, spending and income goals instead of chasing all of them at once',
+        ],
+        sampleQuestions: [
+          'It\'s January 1. Which money worry is loudest in your head?',
+          'If a $1,000 surprise bill arrived tomorrow, how would you cover it?',
+          'Roughly how much of your take-home pay goes to fixed bills before the month starts?',
+          'What do you usually do with a windfall such as a bonus or tax refund?',
+          'What has tripped up your past money resolutions?',
+        ],
+        howItWorks:
+          'Twelve questions in three short parts — where you stand today, your everyday money habits and what 2027 needs to look like — take about three minutes. Each answer leans toward one or more of the five styles, and the style with the most weight becomes your result, along with a 30-day plan written for it. Survey figures: Fidelity Investments 2027 Financial Resolutions Study (national online survey, October 2026). The quiz is educational only and is not financial advice.',
+        faq: [
+          {
+            q: 'What are the most common financial New Year\'s resolutions?',
+            a: 'In Fidelity\'s 2027 Financial Resolutions Study, the top three were saving more money (41%), paying down debt (32%) and spending less (26%) — the same top three as in previous years. The quiz helps you decide which of these deserves your focus first.',
+          },
+          {
+            q: 'Why do money resolutions fail?',
+            a: 'Usually because the goal is vague, unrealistic or simply the wrong fit. A single emergency can wipe out a savings goal with no buffer, interest can outrun an unfocused debt plan, and strict budgets tend to collapse when people never tracked their spending first. Matching the resolution to your real situation, and making it specific and trackable, is what makes it last.',
+          },
+          {
+            q: 'Should I save or pay off debt first in 2027?',
+            a: 'Many coaches suggest a small starter emergency fund first, so the next surprise bill does not go back on a credit card, and then aggressive payoff of high-interest debt. Your Money Reset Style shows which side of that trade-off needs attention first for you.',
+          },
+          {
+            q: 'What should I do after the quiz?',
+            a: 'Start with the three 30-day moves in your result. If you want a plan built from your own numbers, try the AI Budget Reset Plan or the AI Debt Payoff Plan on this page, or test your money knowledge with the Money IQ quiz.',
+          },
+          {
+            q: 'Is the money reset quiz free?',
+            a: 'Yes. It is free, takes about three minutes, and needs no signup to start. It is an educational self-reflection tool, not financial advice.',
           },
         ],
       },
