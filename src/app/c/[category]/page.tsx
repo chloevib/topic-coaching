@@ -123,9 +123,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       ) : null}
       {catFaq.length ? <JsonLd data={faqJsonLd(catFaq, { path: `/c/${category.slug}` })} /> : null}
 
-      {/* 暗色打磨：与首页 hero 保持同一档渐变强度 */}
-      <section className="from-primary/10 to-base-100 dark:from-primary/20 bg-gradient-to-b">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      {/* 渐变与下留白跟首页 hero band 同一套（三档渐变铺满整条 band + pb 收紧，理由见 page.tsx） */}
+      <section className="from-primary/15 via-primary/5 to-base-100 dark:from-primary/25 dark:via-primary/10 bg-gradient-to-b">
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:pt-16 sm:pb-14">
           {/* 面包屑：ol 有序列表 + aria-label，与顶部注入的 BreadcrumbList 结构化数据对齐 */}
           <nav aria-label="Breadcrumb" className="text-base-content/70 mb-3 text-sm">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">

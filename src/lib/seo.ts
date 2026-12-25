@@ -19,6 +19,39 @@ function pageImageUrl(path: string): string {
   return absoluteUrl(`${path.replace(/\/+$/, '')}/opengraph-image`)
 }
 
+/**
+ * 页面主图节点。
+ *
+ * 原先 primaryImageOfPage 写的是一个裸 URL 字符串——schema.org 允许，但 Google 在
+ * 判断一张图能否进图片索引 / 富媒体结果前要先读出它的尺寸，读不到就整条忽略，
+ * 等于白写（Organization.logo 早先就是因为同样的原因从裸 URL 改成了 ImageObject）。
+ * 这里统一成 ImageObject 并显式带上 opengraph-image 的实际尺寸（1200×630，见
+ * src/lib/og.tsx）；@id 用页面 URL + #primaryimage，同页其他节点日后能直接引用
+ * 同一张图，而不是各自复制一遍 URL。
+ */
+function pageImageObject(path: string) {
+  const url = pageImageUrl(path)
+  return {
+    '@type': 'ImageObject',
+    '@id': `${absoluteUrl(path)}#primaryimage`,
+    url,
+    contentUrl: url,
+    width: 1200,
+    height: 630,
+  }
+}
+
+/**
+ * about 字段的值。
+ *
+ * schema.org 里 about 的 expected type 是 Thing，原先直接塞一个字符串属于类型
+ * 不合法——宽容的解析器当文本吞下去，严格的直接丢弃，无论哪种都拿不到「这一页
+ * 是关于哪个主题」这条本该最有用的归类信号。包成最小的 Thing 节点即可合法。
+ */
+function aboutThing(name: string) {
+  return { '@type': 'Thing', name }
+}
+
 /** 品牌母公司 RooQuiz 的稳定实体标识（供 JSON-LD 之间 @id 互相引用） */
 const ORG_URL = 'https://rooquiz.com'
 const ORG_ID = `${ORG_URL}/#organization`
@@ -223,8 +256,8 @@ export function collectionPageJsonLd(input: {
     isPartOf: { '@id': WEBSITE_ID },
     // 首页没有面包屑节点（面包屑从分类页才开始），没有就不要指向一个不存在的 @id
     ...(input.hasBreadcrumb === false ? {} : { breadcrumb: { '@id': `${pageUrl}#breadcrumb` } }),
-    primaryImageOfPage: pageImageUrl(input.path),
-    ...(input.about ? { about: input.about } : {}),
+    primaryImageOfPage: pageImageObject(input.path),
+    ...(input.about ? { about: aboutThing(input.about) } : {}),
     ...(input.itemListAnchor ? { mainEntity: { '@id': `${pageUrl}#${input.itemListAnchor}` } } : {}),
     isAccessibleForFree: true,
     publisher: { '@id': ORG_ID },
@@ -252,7 +285,7 @@ export function quizPageJsonLd(input: { title: string; description: string; path
     isPartOf: { '@id': WEBSITE_ID },
     breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
     mainEntity: { '@id': `${pageUrl}#quiz` },
-    primaryImageOfPage: pageImageUrl(input.path),
+    primaryImageOfPage: pageImageObject(input.path),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     isAccessibleForFree: true,
     publisher: { '@id': ORG_ID },
@@ -286,7 +319,7 @@ export function quizJsonLd(input: {
     description: input.description,
     url: pageUrl,
     ...(input.image ? { image: input.image } : {}),
-    ...(input.about ? { about: input.about } : {}),
+    ...(input.about ? { about: aboutThing(input.about) } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     educationalUse: 'assessment',
     isAccessibleForFree: true,

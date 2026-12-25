@@ -159,7 +159,8 @@ export default async function QuizPage({ params }: QuizPageProps) {
          * 出自两个站。这里把同一档渐变搬过来包住「面包屑 + 标题 + 摘要 + 元信息行」，
          * 渐变收在 base-100 上，所以与下方答题器天然无缝、也不产生任何布局位移。
          */}
-        <div className="from-primary/10 to-base-100 dark:from-primary/20 bg-gradient-to-b">
+        {/* 渐变与首页 hero band 同一套三档配方（理由见 page.tsx）；本 band 的 pt/pb 本就偏紧，不动 */}
+        <div className="from-primary/15 via-primary/5 to-base-100 dark:from-primary/25 dark:via-primary/10 bg-gradient-to-b">
           <div className="mx-auto max-w-3xl px-4 pt-8 pb-10">
             {/* 面包屑：ol 有序列表 + aria-label，与顶部注入的 BreadcrumbList 结构化数据对齐 */}
             <nav aria-label="Breadcrumb" className="text-base-content/70 mb-4 text-sm">

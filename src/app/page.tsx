@@ -70,7 +70,6 @@ export default async function HomePage() {
       />
 
       {/* Hero */}
-      {/* 暗色打磨：primary/10 的 hero 渐变在 dim 主题下几乎看不见，dark: 提一档 */}
       {/*
        * 间距节奏改为响应式（本周全站统一）：区块留白原先是写死的 py-16 / hero py-20，
        * 这套数值是按 1440 宽的桌面定的——搬到 375 的手机上，一屏只有 812px 高，
@@ -80,8 +79,24 @@ export default async function HomePage() {
        * 手机上每个区块省出 2rem、首屏能多露出半张卡——移动端观感的直接提升。
        * 首页 / 分类页 / 测评页 / CTA 色带同步，全站仍是同一套节奏。
        */}
-      <section className="from-primary/10 to-base-100 dark:from-primary/20 bg-gradient-to-b">
-        <div className="mx-auto max-w-5xl px-4 py-14 text-center sm:py-20">
+      {/*
+       * 渐变本周重做（全站四处 hero band 同步）：原先是 from-primary/10 → to-base-100
+       * 两档直落，主色在band 的前 30% 就褪干净了，1440 宽的屏幕上整片 hero 几乎是
+       * 纯白——页头以下看不出这里是一条独立的 band，首页的视觉层级实际上缺了最顶上
+       * 那一层。补一个 via-primary/5 中间停靠点并把起点提到 /15，主色得以铺满整条
+       * band 再柔和收进 base-100：hero 第一次真的「是一块」，而不是一片白底上浮着
+       * 几行字。dim 暗色同步各提一档（/25 → /10），避免暗色下反而更淡。
+       */}
+      {/*
+       * band 收尾留白收紧：band 自己的 pb 与下一区块的 pt 是叠加的，原先
+       * pb-14 + pt-12（手机 112px）、sm:pb-20 + sm:pt-16（桌面 144px），
+       * 中间空出整整一指宽的死区——上面截图里 hero 与「Popular quizzes」之间
+       * 那片什么都没有的空白就是它。band 只减自己的下留白（pb-10 sm:pb-14），
+       * 上留白与下方区块一律不动，于是三类页面的「band → 正文」过渡统一收到
+       * 88 / 120px，既不拥挤，也不再像中间漏了一屏内容。
+       */}
+      <section className="from-primary/15 via-primary/5 to-base-100 dark:from-primary/25 dark:via-primary/10 bg-gradient-to-b">
+        <div className="mx-auto max-w-5xl px-4 pt-14 pb-10 text-center sm:pt-20 sm:pb-14">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             {site.hero.titleLead} <span className="text-primary">{site.hero.titleHighlight}</span>
           </h1>

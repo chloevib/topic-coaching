@@ -27,8 +27,9 @@ export default async function NotFound() {
 
   return (
     <>
-      <section className="from-primary/10 to-base-100 dark:from-primary/20 bg-gradient-to-b">
-        <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:py-20">
+      {/* 渐变与下留白跟首页 hero band 同一套（理由见 page.tsx） */}
+      <section className="from-primary/15 via-primary/5 to-base-100 dark:from-primary/25 dark:via-primary/10 bg-gradient-to-b">
+        <div className="mx-auto max-w-3xl px-4 pt-14 pb-10 text-center sm:pt-20 sm:pb-14">
           {/* 404 本身是状态码而不是标题，做成淡色徽标，别和 h1 抢权重 */}
           <p
             aria-hidden
