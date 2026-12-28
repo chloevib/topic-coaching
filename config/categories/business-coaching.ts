@@ -8,6 +8,8 @@ import type { CategoryFile } from '../schema'
  *   引用：ICF 2025 Global Coaching Study（表单内引述 122,974 名教练、US$5.34B）。
  * 2026-12-15 收录：ai-pricing-review（mttz3y74）。
  *   引用：Upwork Future Workforce Index 2026 https://www.upwork.com/research/research-future-workforce-index-2026
+ * 2026-12-29 收录：ai-marketing-plan-review（f4uu3eze）。
+ *   引用：LocaliQ 2027 Small Business Marketing Trends Report https://localiq.com/blog/small-business-marketing-trends-report-2027/
  */
 export const businessCoaching: CategoryFile = {
   category: {
@@ -22,7 +24,7 @@ export const businessCoaching: CategoryFile = {
     intro: [
       'Business coaching helps founders and small-business owners work on the business, not just in it — diagnosing what is actually holding growth back and deciding where to focus limited time and money. Rather than generic advice, it starts from an honest read of your current fundamentals: your offer, your market, your systems, and your finances.',
       'These free business-coaching quizzes are a quick way to get that diagnosis. Each turns a fuzzy worry — "are we ready to grow?", "why does everything depend on me?", "who exactly is my client?" — into something specific, from your growth readiness and founder archetype to your selling style and ideal-client clarity.',
-      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review; if you are setting next year’s rates, run the AI Pricing Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review; if visitors arrive but do not book, the AI Coaching Website Review checks your homepage; and if your freebie grows your list but not your sales, try the AI Lead Magnet Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
+      'Not sure where to start? If you are weighing whether to scale, begin with the growth readiness scorecard. If you are still shaping your coaching or service practice, try the coaching niche assessment or the AI Offer Review; if you are setting next year’s rates, run the AI Pricing Review; and if you are planning your 2027 marketing, get a readiness score from the AI Marketing Plan Review. If clients struggle to find you as more searches end inside ChatGPT or Google’s AI Overviews, run the AI Search Visibility Review; if visitors arrive but do not book, the AI Coaching Website Review checks your homepage; and if your freebie grows your list but not your sales, try the AI Lead Magnet Review. Each is free, takes a few minutes, and ends with a personalized result and a clear next step.',
     ],
     faq: [
       {
@@ -719,6 +721,59 @@ export const businessCoaching: CategoryFile = {
           {
             q: 'Is the quiz funnel finder free?',
             a: 'Yes. It is free, takes under a minute, and needs no signup to start.',
+          },
+        ],
+      },
+    },
+    {
+      publicToken: 'f4uu3eze',
+      slug: 'ai-marketing-plan-review',
+      order: 25,
+      alsoIn: ['entrepreneur-coaching', 'content-creator-coaching'],
+      seo: {
+        title: 'AI Marketing Plan Review: Is Your 2027 Plan Ready?',
+        description:
+          'Free AI marketing plan review for small businesses: a 1–10 readiness score, what to keep, cut and test, and your priority moves for the first 90 days of 2027.',
+        overview:
+          'More small businesses are about to spend more on marketing: 53% plan to raise their budgets in 2027 and only 7% plan to cut them, according to a LocaliQ survey of 389 small business owners and marketers. A bigger budget does not fix a vague plan. This free AI marketing plan review looks at your goal, budget, channels, message, follow-up and tracking, then gives you a readiness score from 1 to 10, rates six plan essentials and sets out what to do first.',
+        whoFor:
+          'Small business owners, coaches, consultants and lean marketing teams planning 2027, whether the plan is a finished document or still a list of ideas. Agencies and marketing consultants can also use it to see a prospect\'s goals, budget and gaps before a first call.',
+        whatYouLearn: [
+          'Your plan readiness score from 1 to 10, with the biggest gap between your goal and your plan',
+          'How six essentials rate: goal clarity, customer and message, channel focus, lead follow-up, measurement and capacity',
+          'Which channels to keep or pause, and one small test with a clear pass/fail rule',
+          'Whether your use of AI is helping you stand out or making you sound like everyone else',
+          'Three to five priority moves for the first 90 days, plus a rewritten positioning statement and goal',
+        ],
+        sampleQuestions: [
+          'If marketing could fix only one thing for your business in 2027, what should it be?',
+          'What number would make 2027 a success, and where is that number today?',
+          'Which channel brought in your best customers in 2026, and how do you know?',
+          'What happens when a good lead comes in but is not ready to buy yet?',
+          'How well can you connect your marketing spend to actual sales?',
+        ],
+        howItWorks:
+          'Sixteen questions in three parts take about six to eight minutes: your goal and resources, your customer and channels, then tracking, AI use and your first move. You can also upload a draft plan, budget or campaign brief; remove anything confidential first. An AI strategist then writes a six-part review based on your answers, not generic tips. Treat it as a second opinion rather than a promise of results. Budget figures: LocaliQ 2027 Small Business Marketing Trends Report (surveyed September 28 to October 12, 2026).',
+        faq: [
+          {
+            q: 'What should a small business marketing plan include?',
+            a: 'At minimum: one measurable goal with a starting number, a clear description of your best customer and why they choose you, the few channels you can run well, a monthly budget, a follow-up process for leads, and a way to track which activities produce sales. Add an owner and a date to each action.',
+          },
+          {
+            q: 'How much should a small business spend on marketing in 2027?',
+            a: 'There is no single right number. In LocaliQ\'s 2027 report, nearly 60% of businesses with fewer than 10 employees had a marketing budget under $1,000 a month. Start from your goal and what a new customer is worth to you, then fund the one or two channels you can run consistently.',
+          },
+          {
+            q: 'Do I need a finished marketing plan to use this review?',
+            a: 'No. Rough answers are fine, and uploading a document is optional. If your plan is still in your head, the review points out what is missing and what to decide first.',
+          },
+          {
+            q: 'Can AI review my marketing plan accurately?',
+            a: 'AI is useful for spotting gaps, such as too many channels for the budget or a goal with no baseline. It works only from what you tell it and cannot verify your market or predict revenue, so check its suggestions against your own numbers before you spend.',
+          },
+          {
+            q: 'What should I do after the review?',
+            a: 'Start with the first priority move, then review your two or three key numbers every month. If the review flags a specific gap, go deeper with the AI Offer Review, AI Pricing Review or AI Lead Magnet Review on this page.',
           },
         ],
       },
